@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Products — Aayi Ice Creams</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/pages.css"/>
+</head>
+<body class="inner-page">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <div class="brand-logo"><span class="brand-miljo">aayi</span><span class="brand-sub">ICE CREAMS</span></div>
+    </a>
+    <button class="navbar-toggler miljo-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-lg-3">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="products.html">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="store.html">Store</a></li>
+        <li class="nav-item"><a class="nav-link" href="dairy.html">Dairy</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions d-flex align-items-center gap-3">
+        <button class="btn-icon" id="searchToggle"><i class="fas fa-search"></i></button>
+        <button class="btn-icon" id="cartToggle">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+        <a href="checkout.html" class="btn-order">Order Now</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="searchOverlay">
+  <button class="search-close" onclick="closeSearch()"><i class="fas fa-times"></i></button>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search flavors, products..." class="search-input" oninput="searchProducts(this.value)"/>
+    <i class="fas fa-search search-icon"></i>
+  </div>
+  <div class="search-results" id="searchResults"></div>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero products-hero">
+  <div class="products-hero-bg-overlay"></div>
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6" data-aos="fade-up">
+        <div class="page-hero-content">
+          <div class="breadcrumb-miljo">
+            <a href="index.html">Home</a><i class="fas fa-chevron-right"></i><span>Products</span>
+          </div>
+          <h1 class="page-hero-title">Our <em>Products</em></h1>
+          <p>24+ Premium Ice Cream Flavors — From Classic to Creative</p>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+        <div class="products-hero-3d">
+          <div class="ph3d-ring ph3d-ring-1"></div>
+          <div class="ph3d-ring ph3d-ring-2"></div>
+          <div class="ph3d-shadow"></div>
+          <img src="https://file.aiquickdraw.com/imgcompressed/img/compressed_eca56bb9bc227aed44218b824d23c172.webp" alt="Premium Ice Cream" class="ph3d-img"/>
+          <div class="ph3d-sparkle ph3d-s1"><i class="fas fa-star"></i></div>
+          <div class="ph3d-sparkle ph3d-s2"><i class="fas fa-snowflake"></i></div>
+          <div class="ph3d-sparkle ph3d-s3">✦</div>
+          <div class="ph3d-sparkle ph3d-s4"><i class="fas fa-circle"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FILTER BAR -->
+<section class="filter-bar-section sticky-section">
+  <div class="container">
+    <div class="filter-bar-inner">
+      <div class="filter-bar-left">
+        <div class="search-pill">
+          <i class="fas fa-search"></i>
+          <input type="text" id="productSearch" placeholder="Search products..." oninput="liveSearch(this.value)"/>
+        </div>
+      </div>
+      <div class="filter-tabs" id="filterTabs">
+        <button class="filter-btn active" data-filter="all" onclick="filterProducts('all')">All</button>
+        <button class="filter-btn" data-filter="berry" onclick="filterProducts('berry')"><i class="fas fa-circle" style="color:#8B2FC9;font-size:.6em"></i> Berry</button>
+        <button class="filter-btn" data-filter="choco" onclick="filterProducts('choco')"><i class="fas fa-circle" style="color:#5C2D0E;font-size:.6em"></i> Choco</button>
+        <button class="filter-btn" data-filter="mango" onclick="filterProducts('mango')"><i class="fas fa-circle" style="color:#FF9800;font-size:.6em"></i> Mango</button>
+        <button class="filter-btn" data-filter="vanilla" onclick="filterProducts('vanilla')"><i class="fas fa-circle" style="color:#F5A623;font-size:.6em"></i> Vanilla</button>
+        <button class="filter-btn" data-filter="mint" onclick="filterProducts('mint')"><i class="fas fa-circle" style="color:#00BFA5;font-size:.6em"></i> Mint</button>
+        <button class="filter-btn" data-filter="caramel" onclick="filterProducts('caramel')"><i class="fas fa-circle" style="color:#C97B2A;font-size:.6em"></i> Caramel</button>
+      </div>
+      <div class="sort-select-wrap">
+        <select class="sort-select" onchange="sortProducts(this.value)">
+          <option value="default">Sort By</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+          <option value="name">A – Z</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORY QUICK PICK -->
+<section class="py-4" style="background:var(--cream)">
+  <div class="container">
+    <div class="row g-3">
+      <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="0">
+        <div class="quick-cat" onclick="filterProducts('berry')" style="--qc:#6B0AC9">
+          <span><i class="fas fa-droplet"></i></span><strong>Berry Collection</strong><em>8 Items</em>
+        </div>
+      </div>
+      <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="100">
+        <div class="quick-cat" onclick="filterProducts('choco')" style="--qc:#4A1942">
+          <span><i class="fas fa-cookie-bite"></i></span><strong>Chocolate World</strong><em>6 Items</em>
+        </div>
+      </div>
+      <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="200">
+        <div class="quick-cat" onclick="filterProducts('mango')" style="--qc:#FF9800">
+          <span><i class="fas fa-sun"></i></span><strong>Mango Mania</strong><em>5 Items</em>
+        </div>
+      </div>
+      <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="300">
+        <div class="quick-cat" onclick="filterProducts('vanilla')" style="--qc:#F5A623">
+          <span><i class="fas fa-star"></i></span><strong>Vanilla Dreams</strong><em>5 Items</em>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS GRID -->
+<section id="products" class="products-section py-5">
+  <div class="container">
+    <div class="products-header d-flex justify-content-between align-items-center mb-4" data-aos="fade-up">
+      <div id="productsCount" class="products-count">Showing <strong>24</strong> products</div>
+      <div class="view-toggle">
+        <button class="view-btn active" id="gridViewBtn" onclick="setView('grid')"><i class="fas fa-th"></i></button>
+        <button class="view-btn" id="listViewBtn" onclick="setView('list')"><i class="fas fa-list"></i></button>
+      </div>
+    </div>
+    <div class="row g-4" id="productsGrid"></div>
+    <div class="no-results" id="noResults" style="display:none">
+      <div class="no-results-icon"><i class="fas fa-ice-cream"></i></div>
+      <h4>No products found</h4>
+      <p>Try a different search or filter</p>
+      <button class="filter-btn active" onclick="filterProducts('all')">Show All</button>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIAL OFFERS BANNER -->
+<section class="special-banner py-5" data-aos="fade-up">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="offer-card offer-berry">
+          <canvas class="offer-canvas" id="offerCanvas1"></canvas>
+          <div class="offer-content">
+            <span class="offer-tag">Berry Special</span>
+            <h3>Buy 3 Berry Flavors</h3>
+            <p>Get 20% off your berry bundle order</p>
+            <div class="offer-price"><span>From</span><strong>$14.99</strong></div>
+            <button class="offer-btn" onclick="filterProducts('berry')">Shop Berry →</button>
+          </div>
+          <div class="offer-emoji"><i class="fas fa-droplet"></i></div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="offer-card offer-choco">
+          <div class="offer-content">
+            <span class="offer-tag">Choco Box</span>
+            <h3>The Ultimate Choco Box</h3>
+            <p>6 chocolate varieties in one premium box</p>
+            <div class="offer-price"><span>From</span><strong>$24.99</strong></div>
+            <button class="offer-btn" onclick="filterProducts('choco')">Shop Choco →</button>
+          </div>
+          <div class="offer-emoji"><i class="fas fa-cookie-bite"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEW ARRIVALS -->
+<section class="new-arrivals-section py-5">
+  <div class="container">
+    <div class="section-header d-flex justify-content-between align-items-end mb-5" data-aos="fade-up">
+      <div>
+        <span class="section-tag">Just Dropped</span>
+        <h2 class="section-title">New <em>Arrivals</em></h2>
+      </div>
+      <button class="filter-btn active" onclick="filterProducts('new')">See All New</button>
+    </div>
+    <div class="row g-4" id="newArrivalsGrid"></div>
+  </div>
+</section>
+
+<!-- COMBO DEALS -->
+<section class="combo-section py-5">
+  <div class="container">
+    <div class="section-header text-center mb-5" data-aos="fade-up">
+      <span class="section-tag">Save More</span>
+      <h2 class="section-title">Combo <em>Deals</em></h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
+        <div class="combo-card">
+          <div class="combo-badge">SAVE $5</div>
+          <div class="combo-icon"><i class="fas fa-ice-cream"></i></div>
+          <h5>Triple Delight</h5>
+          <p>Pick any 3 flavors and save big on your favorite combination</p>
+          <div class="combo-price"><span class="old">$20.97</span><strong>$15.99</strong></div>
+          <button class="combo-btn" onclick="showToast('Triple Delight added to cart! 🎉')">Add Combo to Cart</button>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="combo-card combo-featured">
+          <div class="combo-badge">BEST VALUE</div>
+          <div class="combo-icon"><i class="fas fa-users"></i></div>
+          <h5>Family Pack</h5>
+          <p>6 scoops of joy — perfect for the whole family weekend treat</p>
+          <div class="combo-price"><span class="old">$41.94</span><strong>$29.99</strong></div>
+          <button class="combo-btn" onclick="showToast('Family Pack added to cart! 🎉')">Add Combo to Cart</button>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="combo-card">
+          <div class="combo-badge">SAVE $8</div>
+          <div class="combo-icon"><i class="fas fa-gift"></i></div>
+          <h5>Party Box</h5>
+          <p>12 premium scoops for parties, gatherings, and celebrations</p>
+          <div class="combo-price"><span class="old">$83.88</span><strong>$59.99</strong></div>
+          <button class="combo-btn" onclick="showToast('Party Box added to cart! 🎉')">Add Combo to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEASONAL SPECIALS -->
+<section class="seasonal-section py-5">
+  <div class="container">
+    <div class="section-header text-center mb-5" data-aos="fade-up">
+      <span class="section-tag">Limited Time</span>
+      <h2 class="section-title">Seasonal <em>Specials</em></h2>
+    </div>
+    <div class="seasonal-grid" data-aos="fade-up">
+      <div class="seasonal-card sc-summer">
+        <div class="seasonal-season">☀️ Summer</div>
+        <div class="seasonal-icon"><i class="fas fa-sun"></i></div>
+        <h4>Tropical Fiesta</h4>
+        <p>Mango, pineapple &amp; passion fruit swirl</p>
+        <div class="seasonal-countdown" id="summerCountdown">Limited Stock!</div>
+        <button class="seasonal-btn" onclick="addToCart(3)">Order Now</button>
+      </div>
+      <div class="seasonal-card sc-monsoon">
+        <div class="seasonal-season">🌧️ Monsoon</div>
+        <div class="seasonal-icon"><i class="fas fa-cloud-rain"></i></div>
+        <h4>Rainy Day Bliss</h4>
+        <p>Berry &amp; green tea with honey drizzle</p>
+        <div class="seasonal-countdown">Available Now</div>
+        <button class="seasonal-btn" onclick="addToCart(1)">Order Now</button>
+      </div>
+      <div class="seasonal-card sc-winter">
+        <div class="seasonal-season">❄️ Winter</div>
+        <div class="seasonal-icon"><i class="fas fa-snowflake"></i></div>
+        <h4>Winter Warmth</h4>
+        <p>Dark choco, chestnut &amp; gingerbread cookie</p>
+        <div class="seasonal-countdown">Coming Soon</div>
+        <button class="seasonal-btn disabled">Notify Me</button>
+      </div>
+      <div class="seasonal-card sc-spring">
+        <div class="seasonal-season">🌸 Spring</div>
+        <div class="seasonal-icon"><i class="fas fa-seedling"></i></div>
+        <h4>Blossom Berry</h4>
+        <p>Sakura, strawberry &amp; rose water dream</p>
+        <div class="seasonal-countdown">Coming Soon</div>
+        <button class="seasonal-btn disabled">Notify Me</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER (compact) -->
+<section class="mini-newsletter py-4">
+  <div class="container">
+    <div class="mini-nl-inner">
+      <div><h5>Get 10% off your first order 🎁</h5><p>Subscribe for exclusive deals</p></div>
+      <form class="mini-nl-form" onsubmit="subscribeNewsletter(event)">
+        <input type="email" placeholder="Your email" class="mini-nl-input"/>
+        <button type="submit" class="mini-nl-btn">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="miljo-footer py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand"><span class="brand-miljo">aayi</span><span class="brand-sub">ICE CREAMS</span></div>
+        <p class="footer-desc">Crafting joy one scoop at a time. Premium ice creams made with the finest natural ingredients since 2016.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6 class="footer-heading">Pages</h6>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li><li><a href="products.html">Products</a></li>
+          <li><a href="store.html">Store</a></li><li><a href="dairy.html">Dairy</a></li>
+          <li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6 class="footer-heading">Flavors</h6>
+        <ul class="footer-links">
+          <li><a href="#" onclick="filterProducts('berry')">Berry</a></li>
+          <li><a href="#" onclick="filterProducts('choco')">Chocolate</a></li>
+          <li><a href="#" onclick="filterProducts('mango')">Mango</a></li>
+          <li><a href="#" onclick="filterProducts('vanilla')">Vanilla</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h6 class="footer-heading">Opening Hours</h6>
+        <div class="footer-hours">
+          <div class="hours-row"><span>Mon – Fri</span><span>10:00 – 22:00</span></div>
+          <div class="hours-row"><span>Saturday</span><span>09:00 – 23:00</span></div>
+          <div class="hours-row"><span>Sunday</span><span>10:00 – 21:00</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom mt-4">
+      <p>&copy; 2026 Aayi Ice Creams. All Rights Reserved.</p>
+      <div class="footer-pay-icons">
+        <i class="fab fa-cc-visa"></i><i class="fab fa-cc-mastercard"></i><i class="fab fa-cc-paypal"></i>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- CART + MODAL + TOAST (same as index) -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header"><h5>Your Cart <span id="cartItemCount">(0)</span></h5><button class="cart-close" onclick="closeCart()"><i class="fas fa-times"></i></button></div>
+  <div class="cart-items" id="cartItemsList">
+    <div class="cart-empty" id="cartEmpty"><i class="fas fa-shopping-bag"></i><p>Your cart is empty</p></div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total"><span>Total:</span><strong id="cartTotal">$0.00</strong></div>
+    <a href="checkout.html" class="btn-checkout">Proceed to Checkout <i class="fas fa-arrow-right ms-2"></i></a>
+  </div>
+</div>
+<div class="modal fade" id="quickViewModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content miljo-modal">
+      <div class="modal-body p-0">
+        <button type="button" class="modal-close" data-bs-dismiss="modal"><i class="fas fa-times"></i></button>
+        <div class="row g-0">
+          <div class="col-md-5"><div class="qv-img-wrap" id="qvImgWrap"><div class="qv-emoji" id="qvEmoji">🍦</div></div></div>
+          <div class="col-md-7 p-4">
+            <div class="qv-tag" id="qvTag">Berry</div>
+            <h3 id="qvName">Berry Burst</h3>
+            <div class="qv-rating" id="qvRating">★★★★★</div>
+            <p class="qv-desc" id="qvDesc"></p>
+            <div class="qv-price" id="qvPrice">$6.99</div>
+            <div class="qv-sizes">
+              <button class="size-btn active" onclick="selectSize(this,'small')">Small</button>
+              <button class="size-btn" onclick="selectSize(this,'medium')">Medium</button>
+              <button class="size-btn" onclick="selectSize(this,'large')">Large</button>
+            </div>
+            <div class="qv-qty d-flex align-items-center gap-3 mt-3">
+              <button class="qty-btn" onclick="changeQty(-1)">−</button>
+              <span id="qvQty">1</span>
+              <button class="qty-btn" onclick="changeQty(1)">+</button>
+            </div>
+            <button class="btn-add-cart-full mt-4" onclick="addFromModal()"><i class="fas fa-shopping-bag me-2"></i>Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="miljoToast" class="toast miljo-toast" role="alert"><div class="toast-body" id="toastMsg">Added!</div></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/three-scenes.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  renderAllProducts();
+  renderNewArrivals();
+  const params = new URLSearchParams(window.location.search);
+  const f = params.get('filter');
+  if (f) { setTimeout(() => filterProducts(f), 300); }
+});
+
+function renderAllProducts() {
+  const grid = document.getElementById('productsGrid');
+  if (!grid) return;
+  grid.innerHTML = PRODUCTS.map(p => createProductCard(p)).join('');
+  updateCount(PRODUCTS.length);
+}
+
+function renderNewArrivals() {
+  const grid = document.getElementById('newArrivalsGrid');
+  if (!grid) return;
+  const newItems = PRODUCTS.filter(p => p.badge === 'new').slice(0, 4);
+  grid.innerHTML = newItems.map(p => createProductCard(p)).join('');
+}
+
+function updateCount(n) {
+  const el = document.getElementById('productsCount');
+  if (el) el.innerHTML = `Showing <strong>${n}</strong> products`;
+}
+
+function liveSearch(val) {
+  const v = val.toLowerCase();
+  let count = 0;
+  document.querySelectorAll('#productsGrid [data-flavor]').forEach(card => {
+    const name = card.querySelector('h5')?.textContent.toLowerCase() || '';
+    const visible = v === '' || name.includes(v);
+    card.style.display = visible ? '' : 'none';
+    if (visible) count++;
+  });
+  document.getElementById('noResults').style.display = count === 0 ? 'flex' : 'none';
+  updateCount(count);
+}
+
+function setView(type) {
+  const grid = document.getElementById('productsGrid');
+  document.getElementById('gridViewBtn').classList.toggle('active', type === 'grid');
+  document.getElementById('listViewBtn').classList.toggle('active', type === 'list');
+  if (type === 'list') { grid.classList.add('list-view'); } else { grid.classList.remove('list-view'); }
+}
+
+function sortProducts(val) {
+  const grid = document.getElementById('productsGrid');
+  const cards = [...grid.querySelectorAll('[data-id]')];
+  cards.sort((a, b) => {
+    const pa = parseFloat(a.dataset.price), pb = parseFloat(b.dataset.price);
+    const ra = parseFloat(a.dataset.rating), rb = parseFloat(b.dataset.rating);
+    const na = a.dataset.name, nb = b.dataset.name;
+    if (val === 'price-asc') return pa - pb;
+    if (val === 'price-desc') return pb - pa;
+    if (val === 'rating') return rb - ra;
+    if (val === 'name') return na.localeCompare(nb);
+    return 0;
+  });
+  cards.forEach(c => grid.appendChild(c));
+}
+</script>
+</body>
+</html>

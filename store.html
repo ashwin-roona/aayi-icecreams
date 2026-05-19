@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Store Locations — Aayi Ice Creams</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/pages.css"/>
+</head>
+<body class="inner-page">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><div class="brand-logo"><span class="brand-miljo">aayi</span><span class="brand-sub">ICE CREAMS</span></div></a>
+    <button class="navbar-toggler miljo-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"><span></span><span></span><span></span></button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-lg-3">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+        <li class="nav-item"><a class="nav-link active" href="store.html">Store</a></li>
+        <li class="nav-item"><a class="nav-link" href="dairy.html">Dairy</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions d-flex align-items-center gap-3">
+        <button class="btn-icon" id="searchToggle"><i class="fas fa-search"></i></button>
+        <button class="btn-icon" id="cartToggle"><i class="fas fa-shopping-bag"></i><span class="cart-badge" id="cartCount">0</span></button>
+        <a href="checkout.html" class="btn-order">Order Now</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="search-overlay" id="searchOverlay">
+  <button class="search-close" onclick="closeSearch()"><i class="fas fa-times"></i></button>
+  <div class="search-box"><input type="text" id="searchInput" placeholder="Search products..." class="search-input" oninput="searchProducts(this.value)"/><i class="fas fa-search search-icon"></i></div>
+  <div class="search-results" id="searchResults"></div>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero store-hero">
+  <div class="page-hero-overlay"></div>
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6" data-aos="fade-up">
+        <div class="page-hero-content">
+          <div class="breadcrumb-miljo"><a href="index.html">Home</a><i class="fas fa-chevron-right"></i><span>Store</span></div>
+          <h1 class="page-hero-title">Our <em>Stores</em></h1>
+          <p>15 Locations Across the Country — Find Your Nearest Scoop!</p>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+        <div class="products-hero-3d">
+          <div class="ph3d-ring ph3d-ring-1"></div>
+          <div class="ph3d-ring ph3d-ring-2"></div>
+          <div class="ph3d-glow-bg" style="background:radial-gradient(ellipse,rgba(107,10,201,0.55) 0%,transparent 70%)"></div>
+          <div class="ph3d-shadow"></div>
+          <div class="ph3d-icon-main" style="color:#fff"><i class="fas fa-store"></i></div>
+          <div class="ph3d-sparkle ph3d-s1"><i class="fas fa-location-dot"></i></div>
+          <div class="ph3d-sparkle ph3d-s2"><i class="fas fa-ice-cream"></i></div>
+          <div class="ph3d-sparkle ph3d-s3">✦</div>
+          <div class="ph3d-sparkle ph3d-s4"><i class="fas fa-star"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORE STATS -->
+<section class="store-stats-section py-4">
+  <div class="container">
+    <div class="row g-3 text-center">
+      <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="0"><div class="store-stat-pill"><strong>15</strong><span>Locations</span></div></div>
+      <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="100"><div class="store-stat-pill"><strong>6</strong><span>Cities</span></div></div>
+      <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="200"><div class="store-stat-pill"><strong>7 Days</strong><span>Open Weekly</span></div></div>
+      <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="300"><div class="store-stat-pill"><strong>2hr</strong><span>Delivery Radius</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STORE FINDER -->
+<section class="store-finder-section py-5">
+  <div class="container">
+    <div class="section-header text-center mb-5" data-aos="fade-up">
+      <span class="section-tag">Find A Store</span>
+      <h2 class="section-title">Near <em>You</em></h2>
+    </div>
+    <div class="store-finder-box" data-aos="fade-up">
+      <div class="store-finder-input-row">
+        <div class="sf-input-wrap">
+          <i class="fas fa-map-marker-alt"></i>
+          <input type="text" id="locationInput" class="sf-input" placeholder="Enter city, zip code or address..."/>
+        </div>
+        <select class="sf-select">
+          <option>All Cities</option>
+          <option>New York</option><option>Los Angeles</option><option>Chicago</option>
+          <option>Houston</option><option>Miami</option><option>Seattle</option>
+        </select>
+        <button class="sf-search-btn" onclick="findStore()"><i class="fas fa-search me-2"></i>Find Store</button>
+      </div>
+      <div class="sf-quick-cities">
+        <span>Quick:</span>
+        <button onclick="filterStores('New York')">New York</button>
+        <button onclick="filterStores('Los Angeles')">Los Angeles</button>
+        <button onclick="filterStores('Chicago')">Chicago</button>
+        <button onclick="filterStores('Miami')">Miami</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORE LOCATIONS GRID -->
+<section class="store-locations-section py-5">
+  <div class="container">
+    <div class="row g-4" id="storeGrid">
+      <!-- New York -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0" data-city="New York">
+        <div class="store-card store-featured">
+          <div class="store-card-img" style="--sc:#6B0AC9">
+            <div class="store-icon"><i class="fas fa-store"></i></div>
+            <div class="store-tag">Flagship</div>
+          </div>
+          <div class="store-card-body">
+            <div class="store-city-badge">New York</div>
+            <h5>Aayi Manhattan</h5>
+            <div class="store-address"><i class="fas fa-map-marker-alt"></i> 245 Fifth Avenue, Manhattan, NY 10016</div>
+            <div class="store-hours"><i class="fas fa-clock"></i> Mon–Sun: 9:00 AM – 11:00 PM</div>
+            <div class="store-phone"><i class="fas fa-phone"></i> +1 (212) 555-0101</div>
+            <div class="store-features"><span>🍦 Dine-In</span><span>🚚 Delivery</span><span>🅿️ Parking</span></div>
+            <div class="store-actions">
+              <a href="https://maps.google.com" target="_blank" class="store-btn-dir">Get Directions</a>
+              <a href="checkout.html" class="store-btn-order">Order Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100" data-city="New York">
+        <div class="store-card">
+          <div class="store-card-img" style="--sc:#E040FB"><div class="store-icon" style="color:#E040FB"><i class="fas fa-store"></i></div></div>
+          <div class="store-card-body">
+            <div class="store-city-badge">New York</div>
+            <h5>Aayi Brooklyn</h5>
+            <div class="store-address"><i class="fas fa-map-marker-alt"></i> 89 Atlantic Ave, Brooklyn, NY 11201</div>
+            <div class="store-hours"><i class="fas fa-clock"></i> Mon–Sun: 10:00 AM – 10:30 PM</div>
+            <div class="store-phone"><i class="fas fa-phone"></i> +1 (718) 555-0202</div>
+            <div class="store-features"><span>🍦 Dine-In</span><span>🚚 Delivery</span></div>
+            <div class="store-actions">
+              <a href="https://maps.google.com" target="_blank" class="store-btn-dir">Get Directions</a>
+              <a href="checkout.html" class="store-btn-order">Order Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Los Angeles -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200" data-city="Los Angeles">
+        <div class="store-card">
+          <div class="store-card-img" style="--sc:#FF9800"><div class="store-icon" style="color:#FF9800"><i class="fas fa-umbrella-beach"></i></div></div>
+          <div class="store-card-body">
+            <div class="store-city-badge">Los Angeles</div>
+            <h5>Aayi Santa Monica</h5>
+            <div class="store-address"><i class="fas fa-map-marker-alt"></i> 1234 Ocean Ave, Santa Monica, CA 90401</div>
+            <div class="store-hours"><i class="fas fa-clock"></i> Mon–Sun: 9:00 AM – 11:30 PM</div>
+            <div class="store-phone"><i class="fas fa-phone"></i> +1 (310) 555-0303</div>
+            <div class="store-features"><span>🍦 Dine-In</span><span>🚚 Delivery</span><span>🏖️ Beachside</span></div>
+            <div class="store-actions">
+              <a href="https://maps.google.com" target="_blank" class="store-btn-dir">Get Directions</a>
+              <a href="checkout.html" class="store-btn-order">Order Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0" data-city="Los Angeles">
+        <div class="store-card">
+          <div class="store-card-img" style="--sc:#F5A623"><div class="store-icon" style="color:#F5A623"><i class="fas fa-star"></i></div></div>
+          <div class="store-card-body">
+            <div class="store-city-badge">Los Angeles</div>
+            <h5>Aayi Beverly Hills</h5>
+            <div class="store-address"><i class="fas fa-map-marker-alt"></i> 456 Rodeo Dr, Beverly Hills, CA 90210</div>
+            <div class="store-hours"><i class="fas fa-clock"></i> Mon–Sun: 10:00 AM – 11:00 PM</div>
+            <div class="store-phone"><i class="fas fa-phone"></i> +1 (310) 555-0404</div>
+            <div class="store-features"><span>🍦 Dine-In</span><span>🚚 Delivery</span><span>✨ Premium</span></div>
+            <div class="store-actions">
+              <a href="https://maps.google.com" target="_blank" class="store-btn-dir">Get Directions</a>
+              <a href="checkout.html" class="store-btn-order">Order Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Chicago -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100" data-city="Chicago">
+        <div class="store-card">
+          <div class="store-card-img" style="--sc:#00BFA5"><div class="store-icon" style="color:#00BFA5"><i class="fas fa-city"></i></div></div>
+          <div class="store-card-body">
+            <div class="store-city-badge">Chicago</div>
+            <h5>Aayi The Loop</h5>
+            <div class="store-address"><i class="fas fa-map-marker-alt"></i> 33 S Wacker Dr, Chicago, IL 60606</div>
+            <div class="store-hours"><i class="fas fa-clock"></i> Mon–Fri: 10:00 AM – 10:00 PM</div>
+            <div class="store-phone"><i class="fas fa-phone"></i> +1 (312) 555-0505</div>
+            <div class="store-features"><span>🍦 Dine-In</span><span>🚚 Delivery</span><span>🏢 Corporate</span></div>
+            <div class="store-actions">
+              <a href="https://maps.google.com" target="_blank" class="store-btn-dir">Get Directions</a>
+              <a href="checkout.html" class="store-btn-order">Order Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Miami -->
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200" data-city="Miami">
+        <div class="store-card">
+          <div class="store-card-img" style="--sc:#E040FB"><div class="store-icon" style="color:#E040FB"><i class="fas fa-tree"></i></div></div>
+          <div class="store-card-body">
+            <div class="store-city-badge">Miami</div>
+            <h5>Aayi South Beach</h5>
+            <div class="store-address"><i class="fas fa-map-marker-alt"></i> 500 Ocean Dr, Miami Beach, FL 33139</div>
+            <div class="store-hours"><i class="fas fa-clock"></i> Mon–Sun: 9:00 AM – Midnight</div>
+            <div class="store-phone"><i class="fas fa-phone"></i> +1 (305) 555-0606</div>
+            <div class="store-features"><span>🍦 Dine-In</span><span>🚚 Delivery</span><span>🌴 Outdoor</span></div>
+            <div class="store-actions">
+              <a href="https://maps.google.com" target="_blank" class="store-btn-dir">Get Directions</a>
+              <a href="checkout.html" class="store-btn-order">Order Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-5" data-aos="fade-up">
+      <button class="btn-load-more" onclick="loadMoreStores()">Load More Stores <i class="fas fa-map-marker-alt ms-2"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED STORE SPOTLIGHT -->
+<section class="store-spotlight-section py-5">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6" data-aos="fade-right">
+        <div class="spotlight-visual">
+          <div class="spotlight-map-mock">
+            <canvas id="store-map-canvas"></canvas>
+            <div class="map-pin pin1"><i class="fas fa-map-marker-alt"></i><span>Manhattan</span></div>
+            <div class="map-pin pin2"><i class="fas fa-map-marker-alt"></i><span>Brooklyn</span></div>
+            <div class="map-pin pin3"><i class="fas fa-map-marker-alt"></i><span>LA</span></div>
+            <div class="map-pin pin4"><i class="fas fa-map-marker-alt"></i><span>Miami</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <span class="section-tag">Flagship Store</span>
+        <h2 class="section-title">Aayi <em>Manhattan</em></h2>
+        <p class="section-sub mt-3">Our flagship Manhattan store is a full sensory ice cream experience — watch our artisans craft your scoop live, taste test new flavors, and enjoy an immersive dessert space unlike anything else in the city.</p>
+        <div class="spotlight-features mt-4">
+          <div class="sf-feature"><i class="fas fa-eye"></i><div><strong>Live Ice Cream Theatre</strong><p>Watch master artisans craft every scoop fresh</p></div></div>
+          <div class="sf-feature"><i class="fas fa-flask"></i><div><strong>Flavor Lab</strong><p>Create your own custom flavor combinations</p></div></div>
+          <div class="sf-feature"><i class="fas fa-birthday-cake"></i><div><strong>Event Catering</strong><p>Book for birthdays, corporate events, and parties</p></div></div>
+          <div class="sf-feature"><i class="fas fa-gift"></i><div><strong>Gift Station</strong><p>Build custom gift boxes for loved ones</p></div></div>
+        </div>
+        <a href="https://maps.google.com" target="_blank" class="btn-primary-miljo mt-4">Visit Flagship Store <i class="fas fa-arrow-right ms-2"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIRTUAL TOUR BANNER -->
+<section class="virtual-tour-section py-5">
+  <div class="container">
+    <div class="virtual-tour-card" data-aos="zoom-in">
+      <canvas id="vt-canvas"></canvas>
+      <div class="vt-content">
+        <div class="vt-icon"><i class="fas fa-vr-cardboard"></i></div>
+        <h3>Take a <span>Virtual Tour</span></h3>
+        <p>Can't visit in person? Explore our Manhattan flagship store in immersive 360° virtual reality</p>
+        <button class="vt-btn" onclick="showToast('Virtual tour launching soon! 🎮')">
+          <i class="fas fa-play-circle me-2"></i>Launch Virtual Tour
+        </button>
+      </div>
+      <div class="vt-float-items">
+        <div class="vt-fi vf1"><i class="fas fa-ice-cream"></i></div><div class="vt-fi vf2"><i class="fas fa-circle" style="color:#8B2FC9"></i></div><div class="vt-fi vf3"><i class="fas fa-cookie-bite"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERY COVERAGE -->
+<section class="delivery-section py-5">
+  <div class="container">
+    <div class="section-header text-center mb-5" data-aos="fade-up">
+      <span class="section-tag">We Come To You</span>
+      <h2 class="section-title">Delivery <em>Coverage</em></h2>
+    </div>
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-5" data-aos="fade-right">
+        <div class="delivery-zones">
+          <div class="dz-item dz-express">
+            <div class="dz-dot"></div>
+            <div><strong>Express Zone (0–5km)</strong><p>30–45 mins delivery, $2.99 fee</p></div>
+          </div>
+          <div class="dz-item dz-standard">
+            <div class="dz-dot"></div>
+            <div><strong>Standard Zone (5–15km)</strong><p>1–2 hours delivery, $4.99 fee</p></div>
+          </div>
+          <div class="dz-item dz-extended">
+            <div class="dz-dot"></div>
+            <div><strong>Extended Zone (15–30km)</strong><p>2–4 hours delivery, $7.99 fee</p></div>
+          </div>
+        </div>
+        <div class="delivery-promise mt-4">
+          <div class="dp-item"><i class="fas fa-thermometer-half"></i><span>Temperature-controlled packaging</span></div>
+          <div class="dp-item"><i class="fas fa-clock"></i><span>Real-time delivery tracking</span></div>
+          <div class="dp-item"><i class="fas fa-undo"></i><span>Full refund if melted on arrival</span></div>
+        </div>
+      </div>
+      <div class="col-lg-7" data-aos="fade-left">
+        <div class="delivery-cards-grid">
+          <div class="delivery-card">
+            <div class="dc-icon"><i class="fas fa-bicycle"></i></div>
+            <h6>Bicycle Delivery</h6>
+            <p>Eco-friendly local delivery within 3km radius</p>
+            <span class="dc-time">20–30 min</span>
+          </div>
+          <div class="delivery-card dc-featured">
+            <div class="dc-icon"><i class="fas fa-motorcycle"></i></div>
+            <h6>Express Scooter</h6>
+            <p>Our fastest option — ice cream at your door quickly</p>
+            <span class="dc-time">30–45 min</span>
+          </div>
+          <div class="delivery-card">
+            <div class="dc-icon"><i class="fas fa-van-shuttle"></i></div>
+            <h6>Cold Van Delivery</h6>
+            <p>For large orders and party packages across the city</p>
+            <span class="dc-time">1–2 hours</span>
+          </div>
+          <div class="delivery-card">
+            <div class="dc-icon"><i class="fas fa-box"></i></div>
+            <h6>Insulated Shipping</h6>
+            <p>Nationwide shipping with dry-ice preservation</p>
+            <span class="dc-time">1–3 days</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPENING HOURS TABLE -->
+<section class="hours-section py-5">
+  <div class="container">
+    <div class="section-header text-center mb-5" data-aos="fade-up">
+      <span class="section-tag">When We're Open</span>
+      <h2 class="section-title">Opening <em>Hours</em></h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6" data-aos="fade-right">
+        <div class="hours-table-card">
+          <h5>Regular Hours</h5>
+          <table class="hours-table">
+            <tr><td>Monday</td><td>10:00 AM – 10:00 PM</td><td><span class="open-badge">Open</span></td></tr>
+            <tr><td>Tuesday</td><td>10:00 AM – 10:00 PM</td><td><span class="open-badge">Open</span></td></tr>
+            <tr><td>Wednesday</td><td>10:00 AM – 10:00 PM</td><td><span class="open-badge">Open</span></td></tr>
+            <tr><td>Thursday</td><td>10:00 AM – 10:00 PM</td><td><span class="open-badge">Open</span></td></tr>
+            <tr><td>Friday</td><td>10:00 AM – 11:00 PM</td><td><span class="open-badge">Open</span></td></tr>
+            <tr><td>Saturday</td><td>09:00 AM – 11:30 PM</td><td><span class="open-badge">Open</span></td></tr>
+            <tr><td>Sunday</td><td>10:00 AM – 09:30 PM</td><td><span class="open-badge">Open</span></td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="col-md-6" data-aos="fade-left">
+        <div class="hours-table-card">
+          <h5>Holiday Hours</h5>
+          <div class="holiday-notice"><i class="fas fa-info-circle"></i> Hours may vary on public holidays. Follow us on Instagram for live updates.</div>
+          <table class="hours-table">
+            <tr><td>Christmas Eve</td><td>10:00 AM – 6:00 PM</td><td><span class="limited-badge">Limited</span></td></tr>
+            <tr><td>Christmas Day</td><td>12:00 PM – 8:00 PM</td><td><span class="limited-badge">Limited</span></td></tr>
+            <tr><td>New Year's Eve</td><td>10:00 AM – Midnight</td><td><span class="open-badge">Open</span></td></tr>
+            <tr><td>New Year's Day</td><td>12:00 PM – 9:00 PM</td><td><span class="open-badge">Open</span></td></tr>
+            <tr><td>Thanksgiving</td><td>11:00 AM – 8:00 PM</td><td><span class="limited-badge">Limited</span></td></tr>
+            <tr><td>Valentine's Day</td><td>9:00 AM – Midnight</td><td><span class="special-badge">Special</span></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FRANCHISE -->
+<section class="franchise-section py-5">
+  <div class="container">
+    <div class="franchise-card" data-aos="zoom-in">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-7">
+          <span class="section-tag">Grow With Us</span>
+          <h3 class="section-title">Open a Aayi <em>Franchise</em></h3>
+          <p>Join the fastest-growing premium ice cream brand in the country. We provide full training, proven systems, and ongoing support to help you succeed.</p>
+          <div class="franchise-perks">
+            <div class="fp-item"><i class="fas fa-check-circle"></i> Full brand + training support</div>
+            <div class="fp-item"><i class="fas fa-check-circle"></i> Proven business model</div>
+            <div class="fp-item"><i class="fas fa-check-circle"></i> Supply chain managed for you</div>
+            <div class="fp-item"><i class="fas fa-check-circle"></i> Marketing support included</div>
+          </div>
+        </div>
+        <div class="col-lg-5 text-center">
+          <div class="franchise-cta">
+            <div class="franchise-icon"><i class="fas fa-handshake"></i></div>
+            <h5>Investment Starting At</h5>
+            <div class="franchise-price">$80,000</div>
+            <a href="contact.html" class="btn-primary-miljo w-100">Enquire Now <i class="fas fa-arrow-right ms-2"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="miljo-footer py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4"><div class="footer-brand"><span class="brand-miljo">aayi</span><span class="brand-sub">ICE CREAMS</span></div><p class="footer-desc">15 locations and growing. Find your nearest scoop of happiness today.</p><div class="footer-social"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-tiktok"></i></a></div></div>
+      <div class="col-6 col-lg-2"><h6 class="footer-heading">Pages</h6><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="products.html">Products</a></li><li><a href="store.html">Store</a></li><li><a href="dairy.html">Dairy</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="col-6 col-lg-2"><h6 class="footer-heading">Cities</h6><ul class="footer-links"><li><a href="#">New York</a></li><li><a href="#">Los Angeles</a></li><li><a href="#">Chicago</a></li><li><a href="#">Miami</a></li><li><a href="#">Houston</a></li><li><a href="#">Seattle</a></li></ul></div>
+      <div class="col-lg-4"><h6 class="footer-heading">Opening Hours</h6><div class="footer-hours"><div class="hours-row"><span>Mon – Fri</span><span>10:00 – 22:00</span></div><div class="hours-row"><span>Saturday</span><span>09:00 – 23:00</span></div><div class="hours-row"><span>Sunday</span><span>10:00 – 21:00</span></div></div></div>
+    </div>
+    <div class="footer-bottom mt-4"><p>&copy; 2026 Aayi Ice Creams. All Rights Reserved.</p><div class="footer-pay-icons"><i class="fab fa-cc-visa"></i><i class="fab fa-cc-mastercard"></i><i class="fab fa-cc-paypal"></i></div></div>
+  </div>
+</footer>
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar"><div class="cart-header"><h5>Your Cart <span id="cartItemCount">(0)</span></h5><button class="cart-close" onclick="closeCart()"><i class="fas fa-times"></i></button></div><div class="cart-items" id="cartItemsList"><div class="cart-empty" id="cartEmpty"><i class="fas fa-shopping-bag"></i><p>Your cart is empty</p></div></div><div class="cart-footer" id="cartFooter" style="display:none"><div class="cart-total"><span>Total:</span><strong id="cartTotal">$0.00</strong></div><a href="checkout.html" class="btn-checkout">Checkout <i class="fas fa-arrow-right ms-2"></i></a></div></div>
+<div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="miljoToast" class="toast miljo-toast" role="alert"><div class="toast-body" id="toastMsg">Done!</div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/three-scenes.js"></script>
+<script src="js/main.js"></script>
+<script>
+function filterStores(city) {
+  document.querySelectorAll('#storeGrid [data-city]').forEach(card => {
+    card.style.display = (city === 'all' || card.dataset.city === city) ? '' : 'none';
+  });
+}
+function findStore() {
+  const val = document.getElementById('locationInput').value.toLowerCase();
+  if (!val) return;
+  document.querySelectorAll('#storeGrid [data-city]').forEach(card => {
+    const city = (card.dataset.city || '').toLowerCase();
+    const addr = (card.querySelector('.store-address')?.textContent || '').toLowerCase();
+    card.style.display = (city.includes(val) || addr.includes(val)) ? '' : 'none';
+  });
+}
+function loadMoreStores() {
+  showToast('All 15 locations loading... 📍');
+}
+</script>
+</body>
+</html>

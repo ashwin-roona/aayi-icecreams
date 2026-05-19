@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dairy — Aayi Ice Creams</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/pages.css"/>
+</head>
+<body class="inner-page">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><div class="brand-logo"><span class="brand-miljo">aayi</span><span class="brand-sub">ICE CREAMS</span></div></a>
+    <button class="navbar-toggler miljo-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"><span></span><span></span><span></span></button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-lg-3">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="store.html">Store</a></li>
+        <li class="nav-item"><a class="nav-link active" href="dairy.html">Dairy</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions d-flex align-items-center gap-3">
+        <button class="btn-icon" id="searchToggle"><i class="fas fa-search"></i></button>
+        <button class="btn-icon" id="cartToggle"><i class="fas fa-shopping-bag"></i><span class="cart-badge" id="cartCount">0</span></button>
+        <a href="checkout.html" class="btn-order">Order Now</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="search-overlay" id="searchOverlay">
+  <button class="search-close" onclick="closeSearch()"><i class="fas fa-times"></i></button>
+  <div class="search-box"><input type="text" id="searchInput" placeholder="Search products..." class="search-input" oninput="searchProducts(this.value)"/><i class="fas fa-search search-icon"></i></div>
+  <div class="search-results" id="searchResults"></div>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero dairy-hero">
+  <div class="page-hero-overlay"></div>
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6" data-aos="fade-up">
+        <div class="page-hero-content">
+          <div class="breadcrumb-miljo"><a href="index.html">Home</a><i class="fas fa-chevron-right"></i><span>Dairy</span></div>
+          <h1 class="page-hero-title">Pure <em>Dairy</em></h1>
+          <p>From happy cows, organic farms, and nature's finest ingredients</p>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+        <div class="products-hero-3d">
+          <div class="ph3d-ring ph3d-ring-1" style="border-color:rgba(0,191,165,0.3)"></div>
+          <div class="ph3d-ring ph3d-ring-2" style="border-color:rgba(255,255,255,0.2)"></div>
+          <div class="ph3d-glow-bg" style="background:radial-gradient(ellipse,rgba(0,191,165,0.55) 0%,transparent 70%)"></div>
+          <div class="ph3d-shadow"></div>
+          <div class="ph3d-icon-main" style="color:#fff"><i class="fas fa-cow"></i></div>
+          <div class="ph3d-sparkle ph3d-s1" style="color:#00BFA5"><i class="fas fa-leaf"></i></div>
+          <div class="ph3d-sparkle ph3d-s2"><i class="fas fa-droplet"></i></div>
+          <div class="ph3d-sparkle ph3d-s3" style="color:#a5f3c8">✦</div>
+          <div class="ph3d-sparkle ph3d-s4"><i class="fas fa-seedling"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DAIRY PROMISE -->
+<section class="dairy-promise-section py-5">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6" data-aos="fade-right">
+        <span class="section-tag">Our Commitment</span>
+        <h2 class="section-title">The Aayi <em>Dairy Promise</em></h2>
+        <p class="section-sub mt-3">Every drop of milk in every scoop of Aayi ice cream comes from free-range, grass-fed cows on certified organic farms. No hormones, no antibiotics, no compromises — ever.</p>
+        <div class="promise-list mt-4">
+          <div class="promise-item"><div class="pi-icon"><i class="fas fa-circle-check"></i></div><div><strong>Hormone-Free Dairy</strong><p>All milk sourced from non-rBST treated cows</p></div></div>
+          <div class="promise-item"><div class="pi-icon"><i class="fas fa-circle-check"></i></div><div><strong>Grass-Fed Only</strong><p>Our cows graze on certified organic pastures</p></div></div>
+          <div class="promise-item"><div class="pi-icon"><i class="fas fa-circle-check"></i></div><div><strong>No Artificial Additives</strong><p>Zero stabilizers, zero emulsifiers from non-natural sources</p></div></div>
+          <div class="promise-item"><div class="pi-icon"><i class="fas fa-circle-check"></i></div><div><strong>Third-Party Tested</strong><p>Every batch independently lab-tested for purity</p></div></div>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="dairy-visual">
+          <div class="dairy-big-emoji" style="font-size:7rem;animation:float 5s ease-in-out infinite"><i class="fas fa-cow" style="color:var(--berry)"></i></div>
+          <div class="dairy-cards-float">
+            <div class="dcf-card dcf1"><div class="dcf-num" data-count="100">0</div><span>% Organic</span></div>
+            <div class="dcf-card dcf2"><div class="dcf-num" data-count="12">0</div><span>Farm Partners</span></div>
+            <div class="dcf-card dcf3"><div class="dcf-num" data-count="0">0</div><span>Artificial Colors</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INGREDIENTS SHOWCASE -->
+<section class="ingredients-section py-5">
+  <div class="container">
+    <div class="section-header text-center mb-5" data-aos="fade-up">
+      <span class="section-tag">What Goes In</span>
+      <h2 class="section-title">Our <em>Ingredients</em></h2>
+      <p class="section-sub">Simple, clean, real. We list everything — no mystery ingredients here.</p>
+    </div>
+    <div class="ingredients-grid">
+      <div class="ingredient-card" data-aos="zoom-in" data-aos-delay="0">
+        <div class="ing-icon" style="background:linear-gradient(135deg,#e3f2fd,#bbdefb);color:#1565C0"><i class="fas fa-droplet"></i></div>
+        <h6>Organic Whole Milk</h6>
+        <p>Full-fat, pasteurized organic milk from our farm partners</p>
+        <div class="ing-source">Source: Vermont Farms</div>
+      </div>
+      <div class="ingredient-card" data-aos="zoom-in" data-aos-delay="80">
+        <div class="ing-icon" style="background:linear-gradient(135deg,#fff8e1,#ffe082);color:#F5A623"><i class="fas fa-ice-cream"></i></div>
+        <h6>Fresh Cream</h6>
+        <p>Double cream for that signature silky, rich texture</p>
+        <div class="ing-source">Source: California Dairies</div>
+      </div>
+      <div class="ingredient-card" data-aos="zoom-in" data-aos-delay="160">
+        <div class="ing-icon" style="background:linear-gradient(135deg,#ede7f6,#d1c4e9);color:#6B0AC9"><i class="fas fa-seedling"></i></div>
+        <h6>Wild Berries</h6>
+        <p>Handpicked seasonal berries from certified organic orchards</p>
+        <div class="ing-source">Source: Oregon Farms</div>
+      </div>
+      <div class="ingredient-card" data-aos="zoom-in" data-aos-delay="240">
+        <div class="ing-icon" style="background:linear-gradient(135deg,#efebe9,#d7ccc8);color:#4A1942"><i class="fas fa-mug-hot"></i></div>
+        <h6>Dark Chocolate</h6>
+        <p>70%+ cacao single-origin chocolate from Ecuador</p>
+        <div class="ing-source">Source: Ecuadorian Estates</div>
+      </div>
+      <div class="ingredient-card" data-aos="zoom-in" data-aos-delay="320">
+        <div class="ing-icon" style="background:linear-gradient(135deg,#fff3e0,#ffe082);color:#FF9800"><i class="fas fa-sun"></i></div>
+        <h6>Alphonso Mango</h6>
+        <p>King of mangoes — naturally sweet with zero added sugar</p>
+        <div class="ing-source">Source: Maharashtra, India</div>
+      </div>
+      <div class="ingredient-card" data-aos="zoom-in" data-aos-delay="400">
+        <div class="ing-icon" style="background:linear-gradient(135deg,#fffff0,#fff9c4);color:#C4A030"><i class="fas fa-star"></i></div>
+        <h6>Madagascar Vanilla</h6>
+        <p>Genuine vanilla beans — no synthetic vanillin ever</p>
+        <div class="ing-source">Source: Madagascar</div>
+      </div>
+      <div class="ingredient-card" data-aos="zoom-in" data-aos-delay="480">
+        <div class="ing-icon" style="background:linear-gradient(135deg,#fff8e1,#ffecb3);color:#C97B2A"><i class="fas fa-fill-drip"></i></div>
+        <h6>Raw Honey</h6>
+        <p>Unfiltered, raw wildflower honey as natural sweetener</p>
+        <div class="ing-source">Source: Local Beekeepers</div>
+      </div>
+      <div class="ingredient-card" data-aos="zoom-in" data-aos-delay="560">
+        <div class="ing-icon" style="background:linear-gradient(135deg,#f3e5f5,#e1bee7);color:#7B1FA2"><i class="fas fa-gem"></i></div>
+        <h6>Himalayan Salt</h6>
+        <p>A pinch of mineral-rich salt enhances every flavor</p>
+        <div class="ing-source">Source: Pakistan Mines</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FARM TO CONE PROCESS -->
+<section class="farm-process-section py-5">
+  <div class="container">
+    <div class="section-header text-center mb-5" data-aos="fade-up">
+      <span class="section-tag">The Journey</span>
+      <h2 class="section-title">Farm to <em>Cone</em></h2>
+    </div>
+    <div class="farm-process-steps">
+      <div class="fp-step" data-aos="fade-up" data-aos-delay="0">
+        <div class="fps-num">01</div>
+        <div class="fps-icon"><i class="fas fa-seedling"></i></div>
+        <h5>Farm Sourcing</h5>
+        <p>We personally visit and vet every farm partner. Only farms meeting our strict organic standards make the cut.</p>
+      </div>
+      <div class="fps-arrow">→</div>
+      <div class="fp-step" data-aos="fade-up" data-aos-delay="100">
+        <div class="fps-num">02</div>
+        <div class="fps-icon"><i class="fas fa-truck"></i></div>
+        <h5>Cold Transport</h5>
+        <p>Ingredients travel in temperature-controlled vehicles to our production facility within 24 hours of harvest.</p>
+      </div>
+      <div class="fps-arrow">→</div>
+      <div class="fp-step" data-aos="fade-up" data-aos-delay="200">
+        <div class="fps-num">03</div>
+        <div class="fps-icon"><i class="fas fa-microscope"></i></div>
+        <h5>Quality Testing</h5>
+        <p>Every batch is tested for purity, fat content, and microbiological safety before any ice cream is made.</p>
+      </div>
+      <div class="fps-arrow">→</div>
+      <div class="fp-step" data-aos="fade-up" data-aos-delay="300">
+        <div class="fps-num">04</div>
+        <div class="fps-icon"><i class="fas fa-arrows-spin"></i></div>
+        <h5>Slow Churning</h5>
+        <p>Our gelato-style churning process creates incredibly smooth, dense texture while reducing ice crystal formation.</p>
+      </div>
+      <div class="fps-arrow">→</div>
+      <div class="fp-step" data-aos="fade-up" data-aos-delay="400">
+        <div class="fps-num">05</div>
+        <div class="fps-icon"><i class="fas fa-snowflake"></i></div>
+        <h5>Flash Frozen</h5>
+        <p>Instant freeze at −40°C locks in peak freshness, flavor, and nutritional value at the exact moment of perfection.</p>
+      </div>
+      <div class="fps-arrow">→</div>
+      <div class="fp-step" data-aos="fade-up" data-aos-delay="500">
+        <div class="fps-num">06</div>
+        <div class="fps-icon"><i class="fas fa-ice-cream"></i></div>
+        <h5>Your Scoop</h5>
+        <p>Delivered to your door or scooped fresh in our stores — every bit as perfect as nature intended.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NUTRITION INFO -->
+<section class="nutrition-section py-5">
+  <div class="container">
+    <div class="section-header text-center mb-5" data-aos="fade-up">
+      <span class="section-tag">Transparency First</span>
+      <h2 class="section-title">Nutrition <em>Information</em></h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-5" data-aos="fade-right">
+        <div class="nutrition-label">
+          <div class="nl-title">Nutrition Facts</div>
+          <div class="nl-serving">Serving Size: 1 Scoop (100g)</div>
+          <div class="nl-main"><div class="nl-calories"><span>Calories</span><strong>180</strong></div></div>
+          <div class="nl-row nl-bold"><span>Total Fat</span><span>9g</span><span>12%</span></div>
+          <div class="nl-row nl-indent"><span>Saturated Fat</span><span>5.5g</span><span>28%</span></div>
+          <div class="nl-row nl-indent"><span>Trans Fat</span><span>0g</span><span>—</span></div>
+          <div class="nl-row nl-bold"><span>Cholesterol</span><span>35mg</span><span>12%</span></div>
+          <div class="nl-row nl-bold"><span>Sodium</span><span>65mg</span><span>3%</span></div>
+          <div class="nl-row nl-bold"><span>Total Carbohydrate</span><span>22g</span><span>8%</span></div>
+          <div class="nl-row nl-indent"><span>Dietary Fiber</span><span>0g</span><span>0%</span></div>
+          <div class="nl-row nl-indent"><span>Total Sugars</span><span>19g</span><span>—</span></div>
+          <div class="nl-row nl-bold"><span>Protein</span><span>3g</span><span>—</span></div>
+          <div class="nl-vitamins">
+            <div>Calcium · 10% · Vitamin D · 6%</div>
+            <div>Iron · 0% · Potassium · 4%</div>
+          </div>
+          <div class="nl-disclaimer">*Percent Daily Values based on a 2,000 calorie diet.</div>
+        </div>
+      </div>
+      <div class="col-lg-7" data-aos="fade-left">
+        <div class="nutrition-bars">
+          <h5 class="mb-4">Per 100g serving — Berry Burst</h5>
+          <div class="nb-item"><div class="nb-label"><span>Calories</span><strong>180 kcal</strong></div><div class="nb-bar"><div class="nb-fill" style="--fill:60%;--color:#6B0AC9"></div></div></div>
+          <div class="nb-item"><div class="nb-label"><span>Total Fat</span><strong>9g</strong></div><div class="nb-bar"><div class="nb-fill" style="--fill:45%;--color:#E040FB"></div></div></div>
+          <div class="nb-item"><div class="nb-label"><span>Carbs</span><strong>22g</strong></div><div class="nb-bar"><div class="nb-fill" style="--fill:75%;--color:#FF9800"></div></div></div>
+          <div class="nb-item"><div class="nb-label"><span>Sugars</span><strong>19g</strong></div><div class="nb-bar"><div class="nb-fill" style="--fill:65%;--color:#F5A623"></div></div></div>
+          <div class="nb-item"><div class="nb-label"><span>Protein</span><strong>3g</strong></div><div class="nb-bar"><div class="nb-fill" style="--fill:15%;--color:#00BFA5"></div></div></div>
+          <div class="nb-item"><div class="nb-label"><span>Sodium</span><strong>65mg</strong></div><div class="nb-bar"><div class="nb-fill" style="--fill:10%;--color:#42A5F5"></div></div></div>
+        </div>
+        <div class="nutrition-notes mt-4">
+          <div class="nn-item"><i class="fas fa-leaf"></i><span>All sugars are naturally occurring — no added refined sugar</span></div>
+          <div class="nn-item"><i class="fas fa-check"></i><span>Gluten-free certified for Berry, Mango, and Vanilla lines</span></div>
+          <div class="nn-item"><i class="fas fa-seedling"></i><span>Vegan sorbet options available (Mango Sorbet, Berry Cooler)</span></div>
+          <div class="nn-item"><i class="fas fa-allergies"></i><span>Contains: Milk, Cream. May contain: Nuts, Eggs</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="certifications-section py-5">
+  <div class="container">
+    <div class="section-header text-center mb-5" data-aos="fade-up">
+      <span class="section-tag">You Can Trust Us</span>
+      <h2 class="section-title">Our <em>Certifications</em></h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-6 col-md-4 col-lg-2" data-aos="zoom-in" data-aos-delay="0"><div class="cert-card"><div class="cert-icon"><i class="fas fa-leaf"></i></div><h6>USDA Organic</h6><p>Certified 2018</p></div></div>
+      <div class="col-6 col-md-4 col-lg-2" data-aos="zoom-in" data-aos-delay="80"><div class="cert-card"><div class="cert-icon"><i class="fas fa-shield-halved"></i></div><h6>Animal Welfare</h6><p>5-Star Rated</p></div></div>
+      <div class="col-6 col-md-4 col-lg-2" data-aos="zoom-in" data-aos-delay="160"><div class="cert-card"><div class="cert-icon"><i class="fas fa-ban"></i></div><h6>GMO Free</h6><p>Non-GMO Verified</p></div></div>
+      <div class="col-6 col-md-4 col-lg-2" data-aos="zoom-in" data-aos-delay="240"><div class="cert-card"><div class="cert-icon"><i class="fas fa-seedling"></i></div><h6>Gluten Free</h6><p>Certified GF Range</p></div></div>
+      <div class="col-6 col-md-4 col-lg-2" data-aos="zoom-in" data-aos-delay="320"><div class="cert-card"><div class="cert-icon"><i class="fas fa-recycle"></i></div><h6>Eco Pack</h6><p>100% Compostable</p></div></div>
+      <div class="col-6 col-md-4 col-lg-2" data-aos="zoom-in" data-aos-delay="400"><div class="cert-card"><div class="cert-icon"><i class="fas fa-award"></i></div><h6>ISO 22000</h6><p>Food Safety Mgmt</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FARM PARTNERS -->
+<section class="farm-partners-section py-5">
+  <div class="container">
+    <div class="section-header text-center mb-5" data-aos="fade-up">
+      <span class="section-tag">Our Family</span>
+      <h2 class="section-title">Farm <em>Partners</em></h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="0">
+        <div class="farm-card">
+          <div class="farm-img" style="--fc:#6B0AC9"><div class="farm-icon"><i class="fas fa-tractor"></i></div></div>
+          <div class="farm-body">
+            <h6>Green Valley Farm</h6>
+            <div class="farm-location"><i class="fas fa-map-marker-alt"></i> Vermont, USA</div>
+            <p>Family-owned organic dairy farm providing our premium milk since 2016.</p>
+            <div class="farm-tags"><span>Organic</span><span>Grass-Fed</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+        <div class="farm-card">
+          <div class="farm-img" style="--fc:#FF9800"><div class="farm-icon" style="color:#FF9800"><i class="fas fa-sun"></i></div></div>
+          <div class="farm-body">
+            <h6>Devgad Mango Estate</h6>
+            <div class="farm-location"><i class="fas fa-map-marker-alt"></i> Maharashtra, India</div>
+            <p>Exclusive supplier of Alphonso mangoes — the world's finest variety.</p>
+            <div class="farm-tags"><span>Alphonso</span><span>Export Grade</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+        <div class="farm-card">
+          <div class="farm-img" style="--fc:#E040FB"><div class="farm-icon" style="color:#8B2FC9"><i class="fas fa-leaf"></i></div></div>
+          <div class="farm-body">
+            <h6>Blue Ridge Berry Co.</h6>
+            <div class="farm-location"><i class="fas fa-map-marker-alt"></i> Oregon, USA</div>
+            <p>Wild blueberry and blackberry specialists — certified organic since 2010.</p>
+            <div class="farm-tags"><span>Wild-Grown</span><span>Certified</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+        <div class="farm-card">
+          <div class="farm-img" style="--fc:#4A1942"><div class="farm-icon" style="color:#4A1942"><i class="fas fa-mug-hot"></i></div></div>
+          <div class="farm-body">
+            <h6>Hacienda El Rosario</h6>
+            <div class="farm-location"><i class="fas fa-map-marker-alt"></i> Manabí, Ecuador</div>
+            <p>Single-origin, shade-grown dark cacao beans with extraordinary depth.</p>
+            <div class="farm-tags"><span>Single Origin</span><span>Fair Trade</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUSTAINABILITY -->
+<section class="sustainability-section py-5">
+  <div class="container">
+    <div class="sustainability-card" data-aos="zoom-in">
+      <canvas id="sustain-canvas"></canvas>
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6">
+          <div class="sust-content">
+            <span class="section-tag">Our Planet</span>
+            <h3 class="section-title">Sustainability <em>Pledge</em></h3>
+            <p>We believe delicious ice cream and a healthy planet can coexist. Our 2030 commitments are ambitious — and we're already on track.</p>
+            <div class="sust-goals mt-4">
+              <div class="sg-item"><div class="sg-progress" data-progress="85"><div class="sg-fill"></div></div><div class="sg-label"><strong>85%</strong><span>Renewable energy in production</span></div></div>
+              <div class="sg-item"><div class="sg-progress" data-progress="70"><div class="sg-fill"></div></div><div class="sg-label"><strong>70%</strong><span>Recyclable packaging achieved</span></div></div>
+              <div class="sg-item"><div class="sg-progress" data-progress="60"><div class="sg-fill"></div></div><div class="sg-label"><strong>60%</strong><span>Water usage reduced since 2020</span></div></div>
+              <div class="sg-item"><div class="sg-progress" data-progress="40"><div class="sg-fill"></div></div><div class="sg-label"><strong>40%</strong><span>Carbon footprint reduction</span></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 text-center">
+          <div class="sust-visual">
+            <div class="planet-emoji" style="font-size:7rem;animation:float 5s ease-in-out infinite;color:var(--mint)"><i class="fas fa-globe"></i></div>
+            <div class="sust-targets">
+              <div class="st-item"><strong>Net Zero</strong><span>by 2030</span></div>
+              <div class="st-item"><strong>100%</strong><span>Compostable Packs 2025</span></div>
+              <div class="st-item"><strong>Zero</strong><span>Waste to Landfill 2027</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="miljo-footer py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4"><div class="footer-brand"><span class="brand-miljo">aayi</span><span class="brand-sub">ICE CREAMS</span></div><p class="footer-desc">Pure ingredients. Pure joy. No compromise on quality.</p><div class="footer-social"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div></div>
+      <div class="col-6 col-lg-2"><h6 class="footer-heading">Pages</h6><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="products.html">Products</a></li><li><a href="store.html">Store</a></li><li><a href="dairy.html">Dairy</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="col-6 col-lg-2"><h6 class="footer-heading">Dairy Info</h6><ul class="footer-links"><li><a href="#">Ingredients</a></li><li><a href="#">Nutrition</a></li><li><a href="#">Certifications</a></li><li><a href="#">Farm Partners</a></li><li><a href="#">Sustainability</a></li></ul></div>
+      <div class="col-lg-4"><h6 class="footer-heading">Opening Hours</h6><div class="footer-hours"><div class="hours-row"><span>Mon – Fri</span><span>10:00 – 22:00</span></div><div class="hours-row"><span>Saturday</span><span>09:00 – 23:00</span></div><div class="hours-row"><span>Sunday</span><span>10:00 – 21:00</span></div></div></div>
+    </div>
+    <div class="footer-bottom mt-4"><p>&copy; 2026 Aayi Ice Creams. All Rights Reserved.</p><div class="footer-pay-icons"><i class="fab fa-cc-visa"></i><i class="fab fa-cc-mastercard"></i></div></div>
+  </div>
+</footer>
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar"><div class="cart-header"><h5>Your Cart <span id="cartItemCount">(0)</span></h5><button class="cart-close" onclick="closeCart()"><i class="fas fa-times"></i></button></div><div class="cart-items" id="cartItemsList"><div class="cart-empty" id="cartEmpty"><i class="fas fa-shopping-bag"></i><p>Your cart is empty</p></div></div><div class="cart-footer" id="cartFooter" style="display:none"><div class="cart-total"><span>Total:</span><strong id="cartTotal">$0.00</strong></div><a href="checkout.html" class="btn-checkout">Checkout</a></div></div>
+<div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="miljoToast" class="toast miljo-toast" role="alert"><div class="toast-body" id="toastMsg">Done!</div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/three-scenes.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Animate progress bars on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const progress = parseInt(e.target.dataset.progress);
+        const fill = e.target.querySelector('.sg-fill');
+        if (fill) { fill.style.setProperty('--w', progress + '%'); fill.classList.add('animate'); }
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.sg-progress').forEach(el => observer.observe(el));
+});
+</script>
+</body>
+</html>

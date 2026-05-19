@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aayi Ice Creams — Home</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="pre-lb pre-lb-top"></div>
+  <div class="pre-lb pre-lb-bot"></div>
+  <div class="pre-inner">
+    <div class="pre-content">
+      <div class="pre-line pre-line-l"></div>
+      <div class="pre-brand">
+        <div class="pre-letters">
+          <span class="pre-c" style="--i:0">A</span>
+          <span class="pre-c" style="--i:1">A</span>
+          <span class="pre-c" style="--i:2">Y</span>
+          <span class="pre-c" style="--i:3">I</span>
+        </div>
+        <div class="pre-sub">ICE CREAMS</div>
+      </div>
+      <div class="pre-line pre-line-r"></div>
+    </div>
+    <div class="pre-tagline">Premium Artisan Ice Creams</div>
+    <div class="pre-progress"><div class="pre-progress-fill"></div></div>
+  </div>
+  <div class="pre-glare"></div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <div class="brand-logo"><span class="brand-miljo">aayi</span><span class="brand-sub">ICE CREAMS</span></div>
+    </a>
+    <button class="navbar-toggler miljo-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-lg-3">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="store.html">Store</a></li>
+        <li class="nav-item"><a class="nav-link" href="dairy.html">Dairy</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions d-flex align-items-center gap-3">
+        <button class="btn-icon" id="searchToggle"><i class="fas fa-search"></i></button>
+        <button class="btn-icon" id="cartToggle">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+        <a href="checkout.html" class="btn-order">Order Now</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="searchOverlay">
+  <button class="search-close" onclick="closeSearch()"><i class="fas fa-times"></i></button>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search flavors, products..." class="search-input" oninput="searchProducts(this.value)"/>
+    <i class="fas fa-search search-icon"></i>
+  </div>
+  <div class="search-results" id="searchResults"></div>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<section id="home" class="hero-section">
+
+  <!-- Background crossfade layers -->
+  <div class="hero-bg" style="background:#FFF0F5"></div>
+  <div class="hero-bg" style="background:#EBF2E3"></div>
+  <div class="hero-bg" style="background:#FAF0E6"></div>
+
+  <!-- ── SLIDE 0 : Berry Burst ── -->
+  <div class="hero-slide" data-idx="0" style="--sc:#3A045B;--sb:#E040FB;--ss:rgba(224,64,251,0.4)">
+    <span class="garnish g1"><img src="https://static.vecteezy.com/system/resources/previews/065/982/011/non_2x/delicious-blueberry-ice-cream-scoops-dessert-top-cold-food-bowl-view-png.png" alt="" width="10%"></span>
+    <span class="garnish g2"><img src="https://images.jdmagicbox.com/quickquotes/images_main/blueberry-burst-ice-cream-2227554004-51yjymse.png" alt="" width="20%"></span>
+    <span class="garnish g3"><img src="https://png.pngtree.com/png-vector/20240613/ourmid/pngtree-black-currant-on-a-branch-png-image_12739813.png" alt="" width="25%"></span>
+    <span class="garnish g4"><img src="https://img.pikbest.com/png-images/20250106/natural-blackcurrant_11346453.png!bw700" alt="" width="10%"></span>
+    <span class="garnish g5"><img src="https://static.vecteezy.com/system/resources/previews/047/451/381/non_2x/blueberry-ice-cream-in-bowl-blueberry-ice-cream-bowl-top-view-png.png" alt="" width="10%"></span>
+    <div class="slide-thumbs">
+      <div class="st-item" data-goto="0"><img src="./images/hero-image.png" alt="Berry Burst"></div>
+      <div class="st-item" data-goto="1"><img src="https://i.pinimg.com/originals/28/af/62/28af627072e8c0b7e135c516eb0c289d.png?nii=t" alt="Pistachio Bliss"></div>
+      <div class="st-item" data-goto="2"><img src="https://png.pngtree.com/png-vector/20250104/ourmid/pngtree-chocolate-ice-cream-in-a-bowl-isolated-on-transparent-background-png-image_15047518.png" alt="Choco Lava"></div>
+    </div>
+    <div class="slide-content">
+      <div class="slide-tag">NEW SEASON SPECIAL</div>
+      <h1 class="slide-headline">
+        <span class="sh-w1">BERRY</span>
+        <div class="slide-img-wrap">
+          <div class="slide-glow"></div>
+          <img src="./images/hero-image.png" alt="Berry Burst Ice Cream">
+        </div>
+        <span class="sh-w2">BURST</span>
+      </h1>
+      <p class="slide-sub">HEART SOOTHING DESSERT</p>
+      <div class="slide-actions">
+        <a href="products.html" class="slide-cta">TRY ME</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 1 : Pistachio Bliss ── -->
+  <div class="hero-slide" data-idx="1" style="--sc:#1E3A1A;--sb:#4A7C35;--ss:rgba(74,124,53,0.4)">
+    <span class="garnish g1"><img src="https://png.pngtree.com/png-clipart/20250131/original/pngtree-scoop-of-pistachio-ice-cream-isolated-on-transparent-background-png-image_20116563.png" alt="" width="10%"></span>
+    <span class="garnish g2"><img src="https://png.pngtree.com/png-clipart/20250417/original/pngtree-a-scoop-of-green-pistachio-ice-cream-in-white-bowl-png-image_20820071.png" alt="" width="10%"></span>
+    <span class="garnish g3"><img src="https://static.vecteezy.com/system/resources/previews/047/825/153/non_2x/floating-pistachios-isolated-on-a-transparent-background-free-png.png" alt="" width="15%"></span>
+    <span class="garnish g4"><img src="https://i.pinimg.com/originals/73/dc/ae/73dcae7da692502e9f1ab6d8a61c5f01.png?nii=t" alt="" width="10%"></span>
+    <span class="garnish g5"><img src="https://png.pngtree.com/png-vector/20240805/ourmid/pngtree-nutty-green-pistachios-pistachio-nuts-with-leafy-accents-isolated-transparent-background-png-image_13389877.png" alt="" width="10%"></span>
+    <div class="slide-thumbs">
+      <div class="st-item" data-goto="0"><img src="./images/hero-image.png" alt="Berry Burst"></div>
+      <div class="st-item" data-goto="1"><img src="https://i.pinimg.com/originals/28/af/62/28af627072e8c0b7e135c516eb0c289d.png?nii=t" alt="Pistachio Bliss"></div>
+      <div class="st-item" data-goto="2"><img src="https://png.pngtree.com/png-vector/20250104/ourmid/pngtree-chocolate-ice-cream-in-a-bowl-isolated-on-transparent-background-png-image_15047518.png" alt="Choco Lava"></div>
+    </div>
+    <div class="slide-content">
+      <div class="slide-tag">LIMITED EDITION</div>
+      <h1 class="slide-headline">
+        <span class="sh-w1">PISTACHIO</span>
+        <div class="slide-img-wrap">
+          <div class="slide-glow"></div>
+          <img src="https://i.pinimg.com/originals/28/af/62/28af627072e8c0b7e135c516eb0c289d.png?nii=t" alt="Pistachio Bliss Ice Cream">
+        </div>
+        <span class="sh-w2">BLISS</span>
+      </h1>
+      <p class="slide-sub">NUTTY CREAMY HEAVEN</p>
+      <div class="slide-actions">
+        <a href="products.html" class="slide-cta">TRY ME</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 2 : Choco Lava ── -->
+  <div class="hero-slide" data-idx="2" style="--sc:#3D1A0A;--sb:#C0392B;--ss:rgba(192,57,43,0.4)">
+    <span class="garnish g1"><img src="https://static.vecteezy.com/system/resources/previews/067/320/060/non_2x/delicious-chocolate-ice-cream-scoops-in-bowl-isolated-on-a-transparent-background-free-png.png" alt="" width="10%"></span>
+    <span class="garnish g2"><img src="https://static.vecteezy.com/system/resources/previews/050/092/449/non_2x/enjoy-a-rich-scoop-of-chocolate-ice-cream-in-a-crispy-waffle-bowl-perfect-for-a-sweet-treat-chocolate-ice-cream-with-waffle-on-transparent-background-free-png.png" alt="" width="10%"></span>
+    <span class="garnish g3"> <img src="https://static.vecteezy.com/system/resources/previews/058/173/669/non_2x/delicious-chocolate-chip-ice-cream-served-in-a-bowl-viewed-from-above-in-high-resolution-chocolate-chip-ice-cream-in-a-bowl-top-view-isolated-on-white-background-free-png.png" alt="" width="10%"></span>
+    <span class="garnish g4"><img src="https://static.vecteezy.com/system/resources/thumbnails/057/448/299/small/cocoa-pod-showcasing-raw-cacao-beans-on-a-clean-transparent-background-with-natural-lighting-features-cocoa-pod-isolated-on-transparent-background-free-png.png" alt="" width="10%"></span>
+    <span class="garnish g5"><img src="https://static.vecteezy.com/system/resources/previews/051/441/912/non_2x/cocoa-beans-isolate-on-transparency-background-png.png" alt="" width="10%"></span>
+    <div class="slide-thumbs">
+      <div class="st-item" data-goto="0"><img src="./images/hero-image.png" alt="Berry Burst"></div>
+      <div class="st-item" data-goto="1"><img src="https://i.pinimg.com/originals/28/af/62/28af627072e8c0b7e135c516eb0c289d.png?nii=t" alt="Pistachio Bliss"></div>
+      <div class="st-item" data-goto="2"><img src="https://png.pngtree.com/png-vector/20250104/ourmid/pngtree-chocolate-ice-cream-in-a-bowl-isolated-on-transparent-background-png-image_15047518.png" alt="Choco Lava"></div>
+    </div>
+    <div class="slide-content">
+      <div class="slide-tag">FAN FAVOURITE</div>
+      <h1 class="slide-headline">
+        <span class="sh-w1">CHOCO</span>
+        <div class="slide-img-wrap">
+          <div class="slide-glow"></div>
+          <img src="https://png.pngtree.com/png-vector/20250104/ourmid/pngtree-chocolate-ice-cream-in-a-bowl-isolated-on-transparent-background-png-image_15047518.png" alt="Choco Lava Ice Cream">
+        </div>
+        <span class="sh-w2">LAVA</span>
+      </h1>
+      <p class="slide-sub">RICH MOLTEN INDULGENCE</p>
+      <div class="slide-actions">
+        <a href="products.html" class="slide-cta">TRY ME</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dot navigation -->
+  <nav class="hero-dots">
+    <button class="hero-dot" data-goto="0" aria-label="Berry Burst"></button>
+    <button class="hero-dot" data-goto="1" aria-label="Pistachio Bliss"></button>
+    <button class="hero-dot" data-goto="2" aria-label="Choco Lava"></button>
+  </nav>
+
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span>BERRY BURST</span><span class="dot">✦</span><span>CHOCO LAVA</span><span class="dot">✦</span>
+    <span>MANGO MAGIC</span><span class="dot">✦</span><span>VANILLA DREAM</span><span class="dot">✦</span>
+    <span>STRAWBERRY BLISS</span><span class="dot">✦</span><span>MINT FRESH</span><span class="dot">✦</span>
+    <span>CARAMEL SWIRL</span><span class="dot">✦</span><span>PISTACHIO DELIGHT</span><span class="dot">✦</span>
+    <span>BERRY BURST</span><span class="dot">✦</span><span>CHOCO LAVA</span><span class="dot">✦</span>
+    <span>MANGO MAGIC</span><span class="dot">✦</span><span>VANILLA DREAM</span><span class="dot">✦</span>
+    <span>STRAWBERRY BLISS</span><span class="dot">✦</span><span>MINT FRESH</span><span class="dot">✦</span>
+    <span>CARAMEL SWIRL</span><span class="dot">✦</span><span>PISTACHIO DELIGHT</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- ===================== STATS ===================== -->
+<section class="stats-section py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="0">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-ice-cream"></i></div>
+          <div class="stat-num" data-count="50">0</div>
+          <div class="stat-label">Ice Cream Flavors</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="100">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-face-smile"></i></div>
+          <div class="stat-num" data-count="20000">0</div>
+          <div class="stat-label">Happy Customers</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="200">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-store"></i></div>
+          <div class="stat-num" data-count="15">0</div>
+          <div class="stat-label">Store Locations</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="300">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-star"></i></div>
+          <div class="stat-num" data-count="8">0</div>
+          <div class="stat-label">Years of Excellence</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CATEGORIES ===================== -->
+<section id="categories" class="categories-section py-5">
+  <div class="container">
+    <div class="section-header text-center mb-5" data-aos="fade-up">
+      <span class="section-tag">What We Offer</span>
+      <h2 class="section-title">Explore Our <em>Flavors</em></h2>
+      <p class="section-sub">From classic favorites to bold new creations — every scoop tells a story</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="0">
+        <a href="products.html?filter=berry" class="cat-card-link">
+          <div class="cat-card" data-flavor="berry">
+            <div class="cat-bg" style="--cat-color:#6B0AC9"></div>
+            <div class="cat-icon" style="--ci:#6B0AC9"><i class="fas fa-droplet"></i></div>
+            <h5>Berry</h5>
+            <span>8 Flavors</span>
+            <div class="cat-arrow"><i class="fas fa-arrow-right"></i></div>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="100">
+        <a href="products.html?filter=choco" class="cat-card-link">
+          <div class="cat-card" data-flavor="choco">
+            <div class="cat-bg" style="--cat-color:#4A1942"></div>
+            <div class="cat-icon" style="--ci:#4A1942"><i class="fas fa-mug-hot"></i></div>
+            <h5>Chocolate</h5>
+            <span>12 Flavors</span>
+            <div class="cat-arrow"><i class="fas fa-arrow-right"></i></div>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="200">
+        <a href="products.html?filter=mango" class="cat-card-link">
+          <div class="cat-card" data-flavor="mango">
+            <div class="cat-bg" style="--cat-color:#FF9800"></div>
+            <div class="cat-icon" style="--ci:#FF9800"><i class="fas fa-sun"></i></div>
+            <h5>Mango</h5>
+            <span>6 Flavors</span>
+            <div class="cat-arrow"><i class="fas fa-arrow-right"></i></div>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="300">
+        <a href="products.html?filter=vanilla" class="cat-card-link">
+          <div class="cat-card" data-flavor="vanilla">
+            <div class="cat-bg" style="--cat-color:#F5A623"></div>
+            <div class="cat-icon" style="--ci:#F5A623"><i class="fas fa-star"></i></div>
+            <h5>Vanilla</h5>
+            <span>9 Flavors</span>
+            <div class="cat-arrow"><i class="fas fa-arrow-right"></i></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FEATURED PRODUCTS ===================== -->
+<section id="featured" class="featured-section py-5">
+  <div class="container">
+    <div class="section-header d-flex justify-content-between align-items-end flex-wrap gap-3 mb-5" data-aos="fade-up">
+      <div>
+        <span class="section-tag">Handpicked For You</span>
+        <h2 class="section-title">Featured <em>Products</em></h2>
+      </div>
+      <a href="products.html" class="btn-view-all">View All <i class="fas fa-arrow-right ms-2"></i></a>
+    </div>
+    <div class="row g-4" id="featuredGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== PROCESS ===================== -->
+<section class="process-section py-5">
+  <canvas id="process-canvas"></canvas>
+  <div class="container">
+    <div class="section-header text-center mb-5" data-aos="fade-up">
+      <span class="section-tag">How We Do It</span>
+      <h2 class="section-title">Farm to <em>Scoop</em></h2>
+    </div>
+    <div class="process-timeline">
+      <div class="process-step" data-aos="fade-right" data-aos-delay="0">
+        <div class="process-num">01</div>
+        <div class="process-icon"><i class="fas fa-seedling"></i></div>
+        <div class="process-body">
+          <h5>Source</h5>
+          <p>We partner with certified organic farms to hand-pick only the finest, freshest fruits and dairy ingredients.</p>
+        </div>
+      </div>
+      <div class="process-line"></div>
+      <div class="process-step" data-aos="fade-up" data-aos-delay="100">
+        <div class="process-num">02</div>
+        <div class="process-icon"><i class="fas fa-flask"></i></div>
+        <div class="process-body">
+          <h5>Craft</h5>
+          <p>Our master ice cream makers use slow-churned techniques passed down for generations to achieve perfect texture.</p>
+        </div>
+      </div>
+      <div class="process-line"></div>
+      <div class="process-step" data-aos="fade-up" data-aos-delay="200">
+        <div class="process-num">03</div>
+        <div class="process-icon"><i class="fas fa-snowflake"></i></div>
+        <div class="process-body">
+          <h5>Freeze</h5>
+          <p>Flash-frozen at -40°C to lock in flavor and create that impossibly smooth, creamy texture we're known for.</p>
+        </div>
+      </div>
+      <div class="process-line"></div>
+      <div class="process-step" data-aos="fade-left" data-aos-delay="300">
+        <div class="process-num">04</div>
+        <div class="process-icon"><i class="fas fa-truck-fast"></i></div>
+        <div class="process-body">
+          <h5>Deliver</h5>
+          <p>Temperature-controlled delivery straight to your door or our stores — always perfect, always fresh.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SHOWCASE BANNER ===================== -->
+<section class="showcase-section">
+  <div class="showcase-banner">
+    <canvas id="showcase-canvas"></canvas>
+    <div class="showcase-content" data-aos="zoom-in">
+      <span class="showcase-tag">Limited Edition</span>
+      <h2>Experience the <br><span>3D Taste</span></h2>
+      <p>Crafted with love, served with joy — every scoop is an adventure</p>
+      <div class="d-flex gap-3 justify-content-center flex-wrap">
+        <a href="products.html" class="btn-white">Shop Now</a>
+        <a href="dairy.html" class="btn-white-outline">Learn More</a>
+      </div>
+    </div>
+    <div class="showcase-float-items">
+      <div class="sf-item sf1"><i class="fas fa-ice-cream" style="color:rgba(255,255,255,0.4);font-size:2.8rem"></i></div>
+      <div class="sf-item sf2"><i class="fas fa-droplet" style="color:rgba(224,64,251,0.5);font-size:2.4rem"></i></div>
+      <div class="sf-item sf3"><i class="fas fa-star" style="color:rgba(255,200,100,0.4);font-size:2rem"></i></div>
+      <div class="sf-item sf4"><i class="fas fa-leaf" style="color:rgba(0,191,165,0.4);font-size:2.2rem"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BESTSELLERS ===================== -->
+<section class="bestseller-section py-5">
+  <div class="container">
+    <div class="section-header text-center mb-5" data-aos="fade-up">
+      <span class="section-tag">Fan Favorites</span>
+      <h2 class="section-title">Best <em>Sellers</em></h2>
+    </div>
+    <div class="row g-4" id="bestsellerGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== WHY MILJO ===================== -->
+<section class="why-section py-5">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5" data-aos="fade-right">
+        <span class="section-tag">Why Choose Us</span>
+        <h2 class="section-title">Pure Joy in <em>Every Scoop</em></h2>
+        <p class="section-sub mt-3">We believe great ice cream starts with great ingredients. No artificial flavors, no shortcuts — just pure, honest indulgence crafted with care.</p>
+        <div class="why-features mt-4">
+          <div class="why-item"><div class="why-icon"><i class="fas fa-leaf"></i></div><div><strong>100% Natural</strong><p>No artificial colors, flavors, or preservatives</p></div></div>
+          <div class="why-item"><div class="why-icon"><i class="fas fa-trophy"></i></div><div><strong>Award Winning</strong><p>15 international ice cream awards since 2016</p></div></div>
+          <div class="why-item"><div class="why-icon"><i class="fas fa-truck"></i></div><div><strong>Fast Delivery</strong><p>Cold-chain delivery within 2 hours in city areas</p></div></div>
+          <div class="why-item"><div class="why-icon"><i class="fas fa-recycle"></i></div><div><strong>Eco Friendly</strong><p>100% compostable packaging by 2025</p></div></div>
+        </div>
+        <a href="about.html" class="btn-primary-miljo mt-4">Our Story <i class="fas fa-arrow-right ms-2"></i></a>
+      </div>
+      <div class="col-lg-7" data-aos="fade-left">
+        <div class="why-visual">
+          <div class="why-big-emoji"><img src="https://static.vecteezy.com/system/resources/thumbnails/057/161/024/small/a-glass-bowl-filled-with-ice-cream-and-berries-png.png" alt="" width="100%"></div>
+          <!-- <div class="why-orbit">
+            <div class="orbit-item oi-1"><i class="fas fa-droplet"></i></div>
+            <div class="orbit-item oi-2"><i class="fas fa-cookie-bite"></i></div>
+            <div class="orbit-item oi-3"><i class="fas fa-sun"></i></div>
+            <div class="orbit-item oi-4"><i class="fas fa-heart"></i></div>
+          </div> -->
+          <!-- <div class="why-badge wb1"><strong>100%</strong><span>Natural</span></div>
+          <div class="why-badge wb2"><strong>0</strong><span>Artificial</span></div> -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section class="testimonials-section py-5">
+  <div class="container">
+    <div class="section-header text-center mb-5" data-aos="fade-up">
+      <span class="section-tag">Happy Customers</span>
+      <h2 class="section-title">Customer <em>Love</em></h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="testi-stars">★★★★★</div>
+          <p>"The Berry Burst is divine! Best ice cream I've ever tasted. The texture is silky smooth and the flavor is intense — I order every week!"</p>
+          <div class="testi-author"><div class="testi-avatar">S</div><div><strong>Sarah Mitchell</strong><small>New York, USA</small></div></div>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="testi-card testi-featured">
+          <div class="testi-quote">"</div>
+          <div class="testi-stars">★★★★★</div>
+          <p>"Miljo changed my dessert game forever. The Choco Lava is rich and indulgent — my kids can't get enough. And I love that it's all natural!"</p>
+          <div class="testi-author"><div class="testi-avatar">J</div><div><strong>James Kimura</strong><small>Los Angeles, USA</small></div></div>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="testi-stars">★★★★★</div>
+          <p>"Mango Magic brings pure summer vibes all year round! The freshness is unreal — you can taste the quality in every single bite."</p>
+          <div class="testi-author"><div class="testi-avatar">A</div><div><strong>Aisha Rahman</strong><small>London, UK</small></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-more-row mt-4 row g-4">
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
+        <div class="testi-mini"><div class="testi-mini-stars">★★★★★</div><p>"Delivery was lightning fast and the ice cream arrived perfectly frozen!"</p><strong>— Carlos V.</strong></div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="testi-mini"><div class="testi-mini-stars">★★★★★</div><p>"The Pistachio Delight is out of this world. Miljo is my family's favorite treat."</p><strong>— Priya S.</strong></div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="testi-mini"><div class="testi-mini-stars">★★★★★</div><p>"Finally ice cream that doesn't feel guilty — natural, delicious, and ethical!"</p><strong>— Noah T.</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== INSTAGRAM GRID ===================== -->
+<section class="insta-section py-5">
+  <div class="container">
+    <div class="section-header text-center mb-4" data-aos="fade-up">
+      <span class="section-tag">Follow Us</span>
+      <h2 class="section-title">@aayi_icecreams <em>on Instagram</em></h2>
+    </div>
+    <div class="insta-grid" data-aos="fade-up" data-aos-delay="100">
+      <div class="insta-item" style="--hue:270"><div class="insta-emoji"><img src="https://static.vecteezy.com/system/resources/thumbnails/055/240/353/small_2x/delicious-kulfi-dessert-on-transparent-background-png.png" alt="" width="100%" ></div><div class="insta-hover"><i class="fab fa-instagram"></i></div></div>
+      <div class="insta-item" style="--hue:20"><div class="insta-emoji"><img src="https://png.pngtree.com/png-vector/20250928/ourmid/pngtree-delicious-saffron-kulfi-ice-cream-dessert-in-a-rustic-clay-bowl-png-image_17626694.webp" alt="" width="100%" ></div><div class="insta-hover"><i class="fab fa-instagram"></i></div></div>
+      <div class="insta-item" style="--hue:40"><div class="insta-emoji"><img src="https://file.aiquickdraw.com/imgcompressed/img/compressed_eca56bb9bc227aed44218b824d23c172.webp" alt="" width="100%"></div><div class="insta-hover"><i class="fab fa-instagram"></i></div></div>
+      <div class="insta-item" style="--hue:45"><div class="insta-emoji"><img src="https://static.vecteezy.com/system/resources/previews/060/020/122/non_2x/chocolate-ice-cream-cone-with-nuts-and-sauce-on-a-transparent-background-png.png" alt="" width="100%"></div><div class="insta-hover"><i class="fab fa-instagram"></i></div></div>
+      <div class="insta-item" style="--hue:350"><div class="insta-emoji"><img src="https://static.vecteezy.com/system/resources/previews/056/566/340/non_2x/chocolate-ice-cream-scoop-with-drizzle-on-transparent-background-png.png" alt="" width="90%"></div><div class="insta-hover"><i class="fab fa-instagram"></i></div></div>
+      <div class="insta-item" style="--hue:160"><div class="insta-emoji"><img src="https://png.pngtree.com/png-clipart/20250415/original/pngtree-ice-cream-scoops-in-bowl-png-image_20796493.png" alt="" width="100%"></div><div class="insta-hover"><i class="fab fa-instagram"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== NEWSLETTER ===================== -->
+<section class="newsletter-section py-5" data-aos="fade-up">
+  <div class="container">
+    <div class="newsletter-card">
+      <canvas id="newsletter-canvas"></canvas>
+      <div class="newsletter-content">
+        <div class="newsletter-badge"><i class="fas fa-gift me-1"></i> 10% OFF</div>
+        <h3>Get Sweet Deals <span>Delivered</span></h3>
+        <p>Join 20,000+ ice cream lovers and never miss a drop of sweetness</p>
+        <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+          <input type="email" id="nlEmail" placeholder="Enter your email address" class="newsletter-input" required/>
+          <button type="submit" class="newsletter-btn">Subscribe <i class="fas fa-arrow-right ms-2"></i></button>
+        </form>
+        <small><i class="fas fa-shield-halved me-1"></i> No spam, ever. Unsubscribe anytime.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="miljo-footer py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand"><span class="brand-miljo">aayi</span><span class="brand-sub">ICE CREAMS</span></div>
+        <p class="footer-desc">Crafting joy one scoop at a time. Premium ice creams made with the finest natural ingredients since 2016.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-tiktok"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6 class="footer-heading">Pages</h6>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="store.html">Store</a></li>
+          <li><a href="dairy.html">Dairy</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6 class="footer-heading">Flavors</h6>
+        <ul class="footer-links">
+          <li><a href="products.html?filter=berry">Berry</a></li>
+          <li><a href="products.html?filter=choco">Chocolate</a></li>
+          <li><a href="products.html?filter=mango">Mango</a></li>
+          <li><a href="products.html?filter=vanilla">Vanilla</a></li>
+          <li><a href="products.html?filter=mint">Mint</a></li>
+          <li><a href="products.html?filter=caramel">Caramel</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h6 class="footer-heading">Opening Hours</h6>
+        <div class="footer-hours">
+          <div class="hours-row"><span>Mon – Fri</span><span>10:00 – 22:00</span></div>
+          <div class="hours-row"><span>Saturday</span><span>09:00 – 23:00</span></div>
+          <div class="hours-row"><span>Sunday</span><span>10:00 – 21:00</span></div>
+        </div>
+        <div class="footer-app mt-4">
+          <p class="footer-heading">Download Our App</p>
+          <div class="app-badges">
+            <a href="#" class="app-badge"><i class="fab fa-apple"></i> App Store</a>
+            <a href="#" class="app-badge"><i class="fab fa-google-play"></i> Google Play</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom mt-4">
+      <p>&copy; 2026 Aayi Ice Creams. All Rights Reserved.</p>
+      <div class="footer-pay-icons">
+        <i class="fab fa-cc-visa"></i><i class="fab fa-cc-mastercard"></i>
+        <i class="fab fa-cc-paypal"></i><i class="fab fa-cc-apple-pay"></i>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h5>Your Cart <span id="cartItemCount">(0)</span></h5>
+    <button class="cart-close" onclick="closeCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cartItemsList">
+    <div class="cart-empty" id="cartEmpty"><i class="fas fa-shopping-bag"></i><p>Your cart is empty</p><a href="products.html" class="btn-shop-now">Shop Now</a></div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total"><span>Total:</span><strong id="cartTotal">$0.00</strong></div>
+    <a href="checkout.html" class="btn-checkout">Proceed to Checkout <i class="fas fa-arrow-right ms-2"></i></a>
+  </div>
+</div>
+
+<!-- QUICK VIEW MODAL -->
+<div class="modal fade" id="quickViewModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content miljo-modal">
+      <div class="modal-body p-0">
+        <button type="button" class="modal-close" data-bs-dismiss="modal"><i class="fas fa-times"></i></button>
+        <div class="row g-0">
+          <div class="col-md-5">
+            <div class="qv-img-wrap" id="qvImgWrap">
+              <div class="qv-emoji" id="qvEmoji">🍦</div>
+            </div>
+          </div>
+          <div class="col-md-7 p-4">
+            <div class="qv-tag" id="qvTag">Berry</div>
+            <h3 id="qvName">Berry Burst</h3>
+            <div class="qv-rating" id="qvRating">★★★★★ <span>(128 reviews)</span></div>
+            <p class="qv-desc" id="qvDesc">A delightful blend of mixed berries in our signature creamy base.</p>
+            <div class="qv-price" id="qvPrice">$6.99</div>
+            <div class="qv-sizes">
+              <button class="size-btn active" onclick="selectSize(this,'small')">Small</button>
+              <button class="size-btn" onclick="selectSize(this,'medium')">Medium</button>
+              <button class="size-btn" onclick="selectSize(this,'large')">Large</button>
+            </div>
+            <div class="qv-qty d-flex align-items-center gap-3 mt-3">
+              <button class="qty-btn" onclick="changeQty(-1)">−</button>
+              <span id="qvQty">1</span>
+              <button class="qty-btn" onclick="changeQty(1)">+</button>
+            </div>
+            <button class="btn-add-cart-full mt-4" onclick="addFromModal()"><i class="fas fa-shopping-bag me-2"></i>Add to Cart</button>
+            <a href="products.html" class="btn-view-product mt-2">View Full Details</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="miljoToast" class="toast miljo-toast" role="alert">
+    <div class="toast-body" id="toastMsg">Added to cart!</div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/three-scenes.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

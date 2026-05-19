@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact — Aayi Ice Creams</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/pages.css"/>
+</head>
+<body class="inner-page">
+
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><div class="brand-logo"><span class="brand-miljo">aayi</span><span class="brand-sub">ICE CREAMS</span></div></a>
+    <button class="navbar-toggler miljo-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"><span></span><span></span><span></span></button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-lg-3">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="store.html">Store</a></li>
+        <li class="nav-item"><a class="nav-link" href="dairy.html">Dairy</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions d-flex align-items-center gap-3">
+        <button class="btn-icon" id="searchToggle"><i class="fas fa-search"></i></button>
+        <button class="btn-icon" id="cartToggle"><i class="fas fa-shopping-bag"></i><span class="cart-badge" id="cartCount">0</span></button>
+        <a href="checkout.html" class="btn-order">Order Now</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="search-overlay" id="searchOverlay">
+  <button class="search-close" onclick="closeSearch()"><i class="fas fa-times"></i></button>
+  <div class="search-box"><input type="text" id="searchInput" placeholder="Search products..." class="search-input" oninput="searchProducts(this.value)"/><i class="fas fa-search search-icon"></i></div>
+  <div class="search-results" id="searchResults"></div>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero contact-hero">
+  <div class="page-hero-overlay"></div>
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6" data-aos="fade-up">
+        <div class="page-hero-content">
+          <div class="breadcrumb-miljo"><a href="index.html">Home</a><i class="fas fa-chevron-right"></i><span>Contact</span></div>
+          <h1 class="page-hero-title">Say <em>Hello</em></h1>
+          <p>We'd love to hear from you — questions, feedback, or just a hello</p>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+        <div class="products-hero-3d">
+          <div class="ph3d-ring ph3d-ring-1" style="border-color:rgba(21,101,192,0.45)"></div>
+          <div class="ph3d-ring ph3d-ring-2" style="border-color:rgba(255,255,255,0.2)"></div>
+          <div class="ph3d-glow-bg" style="background:radial-gradient(ellipse,rgba(21,101,192,0.6) 0%,transparent 70%)"></div>
+          <div class="ph3d-shadow"></div>
+          <div class="ph3d-icon-main" style="color:#fff"><i class="fas fa-comments"></i></div>
+          <div class="ph3d-sparkle ph3d-s1" style="color:#64b5f6"><i class="fas fa-envelope"></i></div>
+          <div class="ph3d-sparkle ph3d-s2" style="color:#E040FB"><i class="fas fa-ice-cream"></i></div>
+          <div class="ph3d-sparkle ph3d-s3">✦</div>
+          <div class="ph3d-sparkle ph3d-s4" style="color:#fff"><i class="fas fa-phone"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT CARDS -->
+<section class="contact-cards-section py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
+        <div class="contact-info-card">
+          <div class="cic-icon" style="--cic:#6B0AC9"><i class="fas fa-map-marker-alt"></i></div>
+          <h5>Visit Us</h5>
+          <p>245 Fifth Avenue, Manhattan<br/>New York, NY 10016</p>
+          <a href="https://maps.google.com" target="_blank" class="cic-link">Get Directions <i class="fas fa-arrow-right ms-1"></i></a>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="contact-info-card cic-featured">
+          <div class="cic-icon" style="--cic:#E040FB"><i class="fas fa-envelope"></i></div>
+          <h5>Email Us</h5>
+          <p>hello@aayi.com<br/>press@aayi.com</p>
+          <a href="mailto:hello@aayi.com" class="cic-link">Send Email <i class="fas fa-arrow-right ms-1"></i></a>
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="contact-info-card">
+          <div class="cic-icon" style="--cic:#FF9800"><i class="fas fa-phone"></i></div>
+          <h5>Call Us</h5>
+          <p>+1 (212) 555-MILJO<br/>Mon–Fri: 9am–6pm EST</p>
+          <a href="tel:+12125550101" class="cic-link">Call Now <i class="fas fa-arrow-right ms-1"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT FORM -->
+<section class="contact-form-section py-5">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5" data-aos="fade-right">
+        <span class="section-tag">Let's Talk</span>
+        <h2 class="section-title">Send Us a <em>Message</em></h2>
+        <p class="section-sub mt-3">Have a question? Want to collaborate? Planning a private event? Or just want to chat about ice cream? We're all ears — and we reply within 24 hours.</p>
+        <div class="contact-side-info mt-4">
+          <div class="csi-item"><div class="csi-icon"><i class="fas fa-clock"></i></div><div><strong>Response Time</strong><p>Within 24 hours on business days</p></div></div>
+          <div class="csi-item"><div class="csi-icon"><i class="fas fa-headset"></i></div><div><strong>Live Chat</strong><p>Available Mon–Fri, 9am–6pm EST</p></div></div>
+          <div class="csi-item"><div class="csi-icon"><i class="fas fa-birthday-cake"></i></div><div><strong>Events Team</strong><p>events@aayi.com</p></div></div>
+          <div class="csi-item"><div class="csi-icon"><i class="fas fa-handshake"></i></div><div><strong>Partnerships</strong><p>partnerships@aayi.com</p></div></div>
+        </div>
+      </div>
+      <div class="col-lg-7" data-aos="fade-left">
+        <form class="contact-big-form" id="contactForm" onsubmit="submitContactForm(event)">
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <label>First Name *</label>
+              <input type="text" class="miljo-input form-control" placeholder="John" required/>
+            </div>
+            <div class="col-sm-6">
+              <label>Last Name *</label>
+              <input type="text" class="miljo-input form-control" placeholder="Doe" required/>
+            </div>
+            <div class="col-sm-6">
+              <label>Email Address *</label>
+              <input type="email" class="miljo-input form-control" placeholder="john@example.com" required/>
+            </div>
+            <div class="col-sm-6">
+              <label>Phone Number</label>
+              <input type="tel" class="miljo-input form-control" placeholder="+1 (555) 000-0000"/>
+            </div>
+            <div class="col-12">
+              <label>Subject *</label>
+              <select class="miljo-input form-control" required>
+                <option value="">Select a topic...</option>
+                <option>General Inquiry</option>
+                <option>Order Issue</option>
+                <option>Franchise Enquiry</option>
+                <option>Event &amp; Catering</option>
+                <option>Press &amp; Media</option>
+                <option>Partnership</option>
+                <option>Feedback</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label>Message *</label>
+              <textarea class="miljo-input form-control" rows="5" placeholder="Tell us anything..." required></textarea>
+            </div>
+            <div class="col-12">
+              <label class="checkbox-label">
+                <input type="checkbox" required/>
+                <span>I agree to the Privacy Policy and consent to being contacted by Aayi Ice Creams</span>
+              </label>
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn-send w-100" id="contactSubmitBtn">
+                Send Message <i class="fas fa-paper-plane ms-2"></i>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section py-5">
+  <div class="container">
+    <div class="section-header text-center mb-5" data-aos="fade-up">
+      <span class="section-tag">Quick Answers</span>
+      <h2 class="section-title">Frequently Asked <em>Questions</em></h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-6" data-aos="fade-right">
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              How do you ship ice cream without it melting? <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              <p>We use our patented IceLock™ packaging with dry ice and insulated foam liners. Every order is guaranteed to arrive frozen solid, or we'll replace it for free. Our packaging maintains temperatures below −18°C for up to 36 hours.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              Do you offer dairy-free or vegan options? <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              <p>Yes! Our Mango Sorbet, Berry Cooler, and Coconut Dream are fully vegan and dairy-free. We're expanding this range in 2026 with 5 new vegan gelato flavors made with oat milk and coconut cream.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              What's your return policy? <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              <p>If your order arrives damaged, melted, or incorrect, we'll provide a full replacement or refund — no questions asked. Simply take a photo and email orders@aayi.com within 24 hours of delivery.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              Can I cancel or modify my order? <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              <p>Orders can be modified or cancelled within 2 hours of placement. After that, since production begins immediately, we can't guarantee changes. Contact us at orders@aayi.com as quickly as possible.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              Do you cater for events and parties? <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              <p>Absolutely! We offer full event catering with our ice cream cart experience, custom flavor creation, and branded packaging for weddings, corporate events, birthdays, and more. Email events@aayi.com for a quote.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              How do I track my delivery? <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              <p>Once your order ships, you'll receive a tracking link via email and SMS. You can also track in real-time through our app or by logging into your account on our website. Our delivery team sends updates at each stage.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              Do you have a loyalty or rewards program? <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              <p>Yes! Miljo Scoops is our free loyalty program. Earn 1 Scoop Point for every $1 spent. 100 points = $5 off. Download our app to sign up and get 50 bonus points on your first order. Points never expire.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              Are your products available in supermarkets? <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              <p>Currently we're available in Whole Foods, Fresh Market, and select specialty grocers in NYC and LA. We're expanding to more retailers throughout 2026. Check our Store Locator for the nearest stockist.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP SECTION -->
+<section class="map-section py-5">
+  <div class="container">
+    <div class="section-header text-center mb-5" data-aos="fade-up">
+      <span class="section-tag">Come Visit</span>
+      <h2 class="section-title">Flagship <em>Location</em></h2>
+    </div>
+    <div class="map-card" data-aos="fade-up">
+      <div class="map-mock" id="mapMock">
+        <canvas id="contact-map-canvas"></canvas>
+        <div class="map-overlay-info">
+          <div class="map-pin-big"><i class="fas fa-map-marker-alt"></i></div>
+          <h5>Miljo Manhattan</h5>
+          <p>245 Fifth Avenue, Manhattan, NY 10016</p>
+          <a href="https://maps.google.com" target="_blank" class="map-dir-btn"><i class="fas fa-directions me-2"></i>Open in Google Maps</a>
+        </div>
+        <div class="map-grid-lines"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL SECTION -->
+<section class="social-section py-5">
+  <div class="container">
+    <div class="section-header text-center mb-5" data-aos="fade-up">
+      <span class="section-tag">Connect With Us</span>
+      <h2 class="section-title">Find Us <em>Everywhere</em></h2>
+    </div>
+    <div class="social-cards-grid" data-aos="fade-up">
+      <a href="#" class="social-big-card sc-insta">
+        <i class="fab fa-instagram"></i>
+        <div><strong>@miljo_icecreams</strong><span>85K Followers</span></div>
+        <div class="sc-action">Follow <i class="fas fa-arrow-right"></i></div>
+      </a>
+      <a href="#" class="social-big-card sc-tiktok">
+        <i class="fab fa-tiktok"></i>
+        <div><strong>@miljoicecreams</strong><span>220K Followers</span></div>
+        <div class="sc-action">Follow <i class="fas fa-arrow-right"></i></div>
+      </a>
+      <a href="#" class="social-big-card sc-facebook">
+        <i class="fab fa-facebook"></i>
+        <div><strong>Aayi Ice Creams</strong><span>45K Likes</span></div>
+        <div class="sc-action">Like <i class="fas fa-arrow-right"></i></div>
+      </a>
+      <a href="#" class="social-big-card sc-youtube">
+        <i class="fab fa-youtube"></i>
+        <div><strong>Miljo Channel</strong><span>32K Subscribers</span></div>
+        <div class="sc-action">Subscribe <i class="fas fa-arrow-right"></i></div>
+      </a>
+      <a href="#" class="social-big-card sc-twitter">
+        <i class="fab fa-twitter"></i>
+        <div><strong>@miljo</strong><span>28K Followers</span></div>
+        <div class="sc-action">Follow <i class="fas fa-arrow-right"></i></div>
+      </a>
+      <a href="#" class="social-big-card sc-pinterest">
+        <i class="fab fa-pinterest"></i>
+        <div><strong>Aayi Ice Creams</strong><span>15K Pins</span></div>
+        <div class="sc-action">Follow <i class="fas fa-arrow-right"></i></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="miljo-footer py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4"><div class="footer-brand"><span class="brand-miljo">aayi</span><span class="brand-sub">ICE CREAMS</span></div><p class="footer-desc">We love hearing from our customers — reach out anytime!</p><div class="footer-social"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-tiktok"></i></a></div></div>
+      <div class="col-6 col-lg-2"><h6 class="footer-heading">Pages</h6><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="products.html">Products</a></li><li><a href="store.html">Store</a></li><li><a href="dairy.html">Dairy</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="col-6 col-lg-2"><h6 class="footer-heading">Support</h6><ul class="footer-links"><li><a href="#">Order Tracking</a></li><li><a href="#">Returns</a></li><li><a href="#">FAQ</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms</a></li></ul></div>
+      <div class="col-lg-4"><h6 class="footer-heading">Opening Hours</h6><div class="footer-hours"><div class="hours-row"><span>Mon – Fri</span><span>10:00 – 22:00</span></div><div class="hours-row"><span>Saturday</span><span>09:00 – 23:00</span></div><div class="hours-row"><span>Sunday</span><span>10:00 – 21:00</span></div></div></div>
+    </div>
+    <div class="footer-bottom mt-4"><p>&copy; 2026 Aayi Ice Creams. All Rights Reserved.</p><div class="footer-pay-icons"><i class="fab fa-cc-visa"></i><i class="fab fa-cc-mastercard"></i><i class="fab fa-cc-paypal"></i></div></div>
+  </div>
+</footer>
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar"><div class="cart-header"><h5>Your Cart <span id="cartItemCount">(0)</span></h5><button class="cart-close" onclick="closeCart()"><i class="fas fa-times"></i></button></div><div class="cart-items" id="cartItemsList"><div class="cart-empty" id="cartEmpty"><i class="fas fa-shopping-bag"></i><p>Cart is empty</p></div></div><div class="cart-footer" id="cartFooter" style="display:none"><div class="cart-total"><span>Total:</span><strong id="cartTotal">$0.00</strong></div><a href="checkout.html" class="btn-checkout">Checkout</a></div></div>
+<div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="miljoToast" class="toast miljo-toast" role="alert"><div class="toast-body" id="toastMsg">Done!</div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/three-scenes.js"></script>
+<script src="js/main.js"></script>
+<script>
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const answer = item.querySelector('.faq-a');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => {
+    i.classList.remove('open');
+    i.querySelector('.faq-a').style.maxHeight = '0';
+  });
+  if (!isOpen) {
+    item.classList.add('open');
+    answer.style.maxHeight = answer.scrollHeight + 'px';
+  }
+}
+
+function submitContactForm(e) {
+  e.preventDefault();
+  const btn = document.getElementById('contactSubmitBtn');
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Sending...';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.innerHTML = '<i class="fas fa-check me-2"></i>Message Sent! We\'ll reply within 24 hours.';
+    btn.style.background = '#00BFA5';
+    gsap.from(btn, { scale: 0.95, duration: 0.4, ease: 'back.out(2)' });
+    setTimeout(() => {
+      btn.innerHTML = 'Send Message <i class="fas fa-paper-plane ms-2"></i>';
+      btn.style.background = '';
+      btn.disabled = false;
+      e.target.reset();
+    }, 4000);
+  }, 1500);
+}
+</script>
+</body>
+</html>
