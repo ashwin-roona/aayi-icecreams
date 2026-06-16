@@ -347,4 +347,36 @@
   .checkout-steps-nav { display: none; }
   .payment-methods { gap: 6px; }
   .pay-method { padding: 10px 8px; font-size: 0.8rem; }
+  .cart-review-card { padding: 16px; }
+  .order-summary-card { padding: 16px; }
+  .checkout-item-img { width: 70px; height: 70px; }
+  .details-form { padding: 20px 16px; }
+  .payment-card { padding: 20px 16px; }
+  .step-title { font-size: clamp(1.6rem, 5vw, 2.2rem); margin-bottom: 20px; }
+  .step-title::before { font-size: 4rem; }
+  .success-wrap { padding: 40px 16px; }
+  .success-wrap h2 { font-size: 1.8rem; }
+  .success-track { gap: 0; }
+  .track-step i { width: 40px; height: 40px; font-size: 1rem; }
+  .track-line { min-width: 10px; max-width: 30px; }
+}
+
+@media (max-width: 575px) {
+  .checkout-cart-item { gap: 10px; }
+  .checkout-item-img { width: 56px; height: 56px; }
+  .checkout-item-info h6 { font-size: 0.82rem; }
+  .checkout-item-price { font-size: 0.95rem; }
+  .co-qty-btn { width: 26px; height: 26px; }
+  .payment-methods { flex-wrap: wrap; }
+  .pay-method { min-width: calc(50% - 8px); }
+  .crypto-options { flex-wrap: wrap; }
+  .crypto-opt { padding: 10px 14px; font-size: 0.85rem; }
+  .promo-input-wrap { flex-direction: column; }
+  .promo-btn { width: 100%; }
+  .cc-number { font-size: 1rem; letter-spacing: 2px; }
+  .btn-place-order, .btn-next-step { font-size: 0.92rem; padding: 14px; }
+  .security-badges { gap: 8px; }
+  .security-badges span { font-size: 0.7rem; }
+  .track-line { display: none; }
+  .success-track { gap: 16px; flex-wrap: wrap; justify-content: center; }
 }

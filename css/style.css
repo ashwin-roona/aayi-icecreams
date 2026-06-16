@@ -14,7 +14,7 @@
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text-dark);overflow-x:hidden}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text-dark);overflow-x:hidden;overflow-x:clip}
 h1,h2,h3,h4,h5,h6{font-family:'Baloo 2',cursive}
 ::-webkit-scrollbar{width:5px}
 ::-webkit-scrollbar-track{background:var(--cream)}
@@ -99,7 +99,7 @@ h1,h2,h3,h4,h5,h6{font-family:'Baloo 2',cursive}
 .btn-view-all:hover{background:var(--berry);color:#fff}
 
 /* ===== HERO SLIDER ===== */
-.hero-section{height:100vh;position:relative;overflow:hidden;padding-top:80px;display:flex;align-items:center;justify-content:center;font-family:'DM Sans',sans-serif}
+.hero-section{height:100vh;height:100dvh;min-height:560px;position:relative;overflow:hidden;padding-top:80px;display:flex;align-items:center;justify-content:center;font-family:'DM Sans',sans-serif}
 .hero-section h1,.hero-section h2,.hero-section h3{font-family:'Baloo 2',cursive}
 
 /* Background crossfade */
@@ -454,22 +454,120 @@ h1,h2,h3,h4,h5,h6{font-family:'Baloo 2',cursive}
 #cursorGlow{position:fixed;pointer-events:none;z-index:9999;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(58,4,91,0.07) 0%,transparent 70%);transform:translate(-50%,-50%)}
 
 /* ===== RESPONSIVE ===== */
+
+/* ── Navbar mobile layout ── */
 @media(max-width:991px){
-  .hero-center-image{width:260px;height:260px}
-  .hero-bowl{font-size:160px}
-  .fi-1,.fi-2,.fi-3,.fi-4{display:none}
+  /* Ensure fixed stays fixed — reinforce z-index and position */
+  #mainNav{position:fixed!important;top:0;left:0;right:0;z-index:1030}
+  /* When hamburger menu opens, show nav-actions below nav links */
+  #navMenu .nav-actions{
+    padding:14px 0 6px;
+    border-top:1px solid rgba(58,4,91,0.08);
+    margin-top:6px;
+    justify-content:flex-start;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  /* Style the open collapse panel */
+  #navMenu.show,#navMenu.collapsing{
+    background:rgba(255,248,240,0.99);
+    border-top:1px solid rgba(58,4,91,0.08);
+    border-radius:0 0 16px 16px;
+    box-shadow:0 8px 30px rgba(58,4,91,0.1);
+    padding:4px 4px 12px;
+    max-height:80vh;
+    overflow-y:auto;
+  }
+  .navbar-nav .nav-link{padding:8px 0!important;border-bottom:1px solid rgba(58,4,91,0.05)}
+  .brand-miljo img{width:48px!important}
+  /* Show brand text "AAYI" as fallback if logo fails */
+  .brand-miljo{font-size:1.5rem}
+  .brand-sub{font-size:0.48rem;letter-spacing:2px}
+}
+
+/* ── Tablets & small desktops (≤991px) ── */
+@media(max-width:991px){
+  /* Hero slider */
+  .slide-thumbs{display:none}
+  .slide-img-wrap{width:270px;height:270px}
+  .sh-w1{padding-bottom:55px}
+  .sh-w2{padding-top:55px}
+  .slide-headline{font-size:clamp(3.5rem,9vw,7rem)}
+  /* Other */
   .insta-grid{grid-template-columns:repeat(3,1fr)}
   .process-timeline{flex-direction:column;align-items:center}
-  .process-line{width:2px;height:30px}
+  .process-line{width:2px;height:30px;min-width:unset;max-width:unset}
+  .process-step{width:100%;max-width:340px}
+  /* Why section */
+  .why-visual{height:300px}
 }
+
+/* ── Mobile (≤767px) ── */
 @media(max-width:767px){
-  .hero-title{letter-spacing:-2px}
-  .hero-stats-row{gap:16px}
-  .hero-stat-divider{display:none}
+  /* Hero slider */
+  .hero-section{padding-top:70px;min-height:560px}
+  .hero-slide{top:100px;padding-top:60px;padding-bottom:80px}
+  .slide-sub{letter-spacing:3px;font-size:0.8rem}
+  .slide-thumbs{display:none}
+  .slide-img-wrap{width:210px;height:210px}
+  .sh-w1{padding-bottom:40px}
+  .sh-w2{padding-top:40px}
+  .slide-headline{font-size:clamp(2.8rem,8vw,5rem)}
+  .slide-cta{padding:12px 30px;font-size:0.85rem}
+  .hero-dots{bottom:22px}
+  .garnish{display:none}
+  /* Stats */
+  .stat-num{font-size:2.2rem}
+  .stat-card{padding:22px 14px}
+  /* Cart */
   .cart-sidebar{width:100vw}
-  .hero-btns{flex-direction:column;align-items:center}
+  /* Newsletter */
   .newsletter-form{flex-direction:column}
+  .newsletter-card{padding:40px 24px}
+  .newsletter-input{min-width:0;width:100%}
+  .mini-nl-inner{flex-direction:column;gap:16px}
+  .mini-nl-form{max-width:100%;width:100%}
+  /* Why section */
+  .why-visual{height:260px}
+  .why-big-emoji{font-size:6rem}
+  .why-big-emoji img{max-width:70%}
+  .why-badge{display:none}
+  /* Footer */
+  .footer-bottom{flex-direction:column;align-items:center;text-align:center}
+  /* Process */
+  .process-step{width:100%;max-width:320px}
+  /* Showcase */
+  .showcase-banner{min-height:360px}
+  .showcase-content{padding:32px 16px}
+  .showcase-content .d-flex{flex-wrap:wrap;justify-content:center}
 }
+
+/* ── Small mobile (≤575px) ── */
 @media(max-width:575px){
+  /* Hero slider */
+  .hero-section{padding-top:65px;min-height:520px}
+  .hero-slide{top:90px;padding-top:40px;padding-bottom:60px}
+  .slide-sub{letter-spacing:2px;font-size:0.75rem}
+  .slide-img-wrap{width:160px;height:160px}
+  .sh-w1{padding-bottom:28px}
+  .sh-w2{padding-top:28px}
+  .slide-headline{font-size:clamp(2.2rem,8vw,3.5rem)}
+  .hero-dots{bottom:14px;gap:7px}
+  /* Instagram */
   .insta-grid{grid-template-columns:repeat(2,1fr)}
+  /* Stats */
+  .stat-card{padding:20px 10px}
+  .stat-num{font-size:1.9rem}
+  /* Category cards */
+  .cat-card{padding:24px 14px 20px}
+  .cat-icon{width:56px;height:56px;font-size:1.4rem}
+  /* Product card */
+  .product-card-img{height:200px}
+  /* Newsletter */
+  .newsletter-card{padding:28px 14px}
+  /* Showcase */
+  .showcase-banner{min-height:300px}
+  .btn-white,.btn-white-outline{padding:12px 26px;font-size:0.88rem}
+  /* Why */
+  .why-visual{height:220px}
 }

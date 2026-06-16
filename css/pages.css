@@ -547,33 +547,142 @@
 .sc-action{margin-left:auto;font-size:0.78rem;font-weight:800;background:rgba(255,255,255,0.15);padding:4px 12px;border-radius:50px;white-space:nowrap}
 
 /* ===== RESPONSIVE ===== */
+
+/* ── Large tablets (≤1199px) ── */
 @media(max-width:1199px){
   .seasonal-grid{grid-template-columns:repeat(2,1fr)}
   .ingredients-grid{grid-template-columns:repeat(3,1fr)}
   .values-grid{grid-template-columns:repeat(2,1fr)}
+  /* Products hero */
+  .products-hero-3d{height:340px}
+  .ph3d-img{width:clamp(180px,24vw,300px)}
 }
+
+/* ── Tablets (≤991px) ── */
 @media(max-width:991px){
+  /* Page hero */
+  .products-hero,.store-hero,.dairy-hero,.about-hero,.contact-hero{min-height:480px;padding:100px 0 50px}
+  /* Products hero 3D */
+  .products-hero-3d{height:260px}
+  .ph3d-img{width:clamp(160px,22vw,240px)}
+  .ph3d-ring-1{width:240px;height:80px;margin-top:-40px;margin-left:-120px}
+  .ph3d-ring-2{width:320px;height:100px;margin-top:-50px;margin-left:-160px}
+  .ph3d-shadow{width:160px}
+  /* Timeline */
   .timeline::before{left:24px}
   .timeline-item,.tl-left,.tl-right{flex-direction:column;padding-left:50px}
   .tl-year{font-size:1.1rem;text-align:left!important;padding-top:0}
   .tl-left .tl-card::before,.tl-right .tl-card::before{left:-38px;right:auto}
+  /* Social */
   .social-cards-grid{grid-template-columns:repeat(2,1fr)}
+  /* Farm process */
   .farm-process-steps{flex-direction:column;align-items:center}
   .fps-arrow{transform:rotate(90deg)}
+  /* Store */
+  .spotlight-visual{height:300px}
+  /* Dairy */
+  .dairy-visual{height:300px}
+  .dairy-big-emoji{font-size:6rem}
+  /* Nutrition */
+  .nutrition-label{max-width:100%}
+  /* Offer card */
+  .offer-card{flex-direction:column}
+  .offer-emoji{position:relative;right:auto;bottom:auto;font-size:2.5rem;opacity:0.6}
 }
+
+/* ── Mobile (≤767px) ── */
 @media(max-width:767px){
+  /* Page heroes */
   .page-hero{padding:80px 0 40px;min-height:320px}
+  .products-hero,.store-hero,.dairy-hero,.about-hero,.contact-hero{min-height:380px;padding:90px 0 36px}
+  .page-hero-title{font-size:clamp(2rem,7vw,3rem)}
+  .phf1,.phf2,.phf3{display:none}
+  /* Products hero 3D */
+  .products-hero-3d{height:200px}
+  .ph3d-img{width:clamp(130px,36vw,190px)}
+  .ph3d-sparkle{display:none}
+  .ph3d-ring-1,.ph3d-ring-2{display:none}
+  /* Filter bar */
+  .filter-bar-inner{gap:10px}
+  .filter-bar-left{flex-wrap:wrap;gap:8px}
+  .filter-tabs{display:flex;overflow-x:auto;padding-bottom:4px;flex-wrap:nowrap;gap:6px;-webkit-overflow-scrolling:touch}
+  .filter-tabs::-webkit-scrollbar{display:none}
+  .filter-btn{white-space:nowrap}
+  .search-pill input{width:110px}
+  /* Grids */
   .seasonal-grid{grid-template-columns:repeat(2,1fr)}
   .ingredients-grid{grid-template-columns:repeat(2,1fr)}
   .delivery-cards-grid{grid-template-columns:1fr}
   .values-grid{grid-template-columns:1fr}
   .social-cards-grid{grid-template-columns:1fr}
-  .filter-bar-inner{gap:10px}
-  .filter-tabs{display:flex;overflow-x:auto;padding-bottom:4px;flex-wrap:nowrap;gap:6px}
-  .filter-btn{white-space:nowrap}
-  .phf1,.phf2,.phf3{display:none}
+  /* Dairy */
+  .dairy-visual{height:240px}
+  .dairy-big-emoji{font-size:5rem}
+  .dcf-card{display:none}
+  /* Nutrition */
+  .nutrition-label{max-width:100%}
+  .nb-label{font-size:0.78rem}
+  /* Store */
+  .store-finder-box{padding:20px 16px}
+  .sf-input-wrap{min-width:100%}
+  .spotlight-visual{height:240px}
+  .store-spotlight-section .col-lg-5,.store-spotlight-section .col-lg-7{margin-bottom:24px}
+  /* Sustainability */
+  .sustainability-card{padding:28px 18px}
+  .sg-label{width:120px}
+  .sg-label strong{font-size:0.85rem}
+  /* CTA cards */
+  .about-cta-card,.virtual-tour-card{padding:40px 20px}
+  .virtual-tour-card h3{font-size:1.6rem}
+  .franchise-card{padding:28px 20px}
+  /* Contact */
+  .contact-big-form{padding:22px 16px}
+  .map-mock{height:300px}
+  .map-overlay-info{padding:18px}
+  /* Offer */
+  .offer-card{flex-direction:column;padding:28px 20px;gap:16px}
+  .offer-emoji{position:relative;right:auto;bottom:auto;font-size:2.5rem;opacity:0.6}
+  /* Timeline */
+  .timeline::before{left:12px}
+  .timeline-item,.tl-left,.tl-right{padding-left:36px}
 }
+
+/* ── Small mobile (≤575px) ── */
 @media(max-width:575px){
+  /* Page heroes */
+  .products-hero,.store-hero,.dairy-hero,.about-hero,.contact-hero{min-height:320px;padding:80px 0 28px}
+  .page-hero-title{font-size:clamp(1.8rem,7vw,2.5rem)}
+  /* Products hero 3D - hide on very small, let hero text dominate */
+  .products-hero-3d{height:160px}
+  .ph3d-img{width:clamp(110px,32vw,160px)}
+  /* Grids */
   .seasonal-grid{grid-template-columns:1fr}
-  .ingredients-grid{grid-template-columns:repeat(2,1fr)}
+  .ingredients-grid{grid-template-columns:1fr 1fr}
+  /* Product list view on mobile */
+  #productsGrid.list-view .product-card{flex-direction:column}
+  #productsGrid.list-view .product-card-img{width:100%;min-height:160px;height:160px}
+  /* Quick cat */
+  .quick-cat{padding:12px 8px}
+  .quick-cat span{font-size:1.7rem}
+  .quick-cat strong{font-size:0.8rem}
+  /* Combo cards */
+  .combo-card{padding:24px 16px}
+  /* Store */
+  .store-stat-pill{padding:10px 14px}
+  .store-stat-pill strong{font-size:1.2rem}
+  /* Hours table */
+  .hours-table td{padding:8px 4px;font-size:0.78rem}
+  /* Contact */
+  .contact-big-form{padding:18px 14px}
+  /* Social */
+  .social-big-card{padding:16px 14px}
+  .social-big-card i{font-size:1.4rem}
+  /* Timeline - simplify */
+  .timeline::before{display:none}
+  .timeline-item,.tl-left,.tl-right{padding-left:0}
+  .tl-left .tl-card::before,.tl-right .tl-card::before{display:none}
+  .tl-year{width:auto;margin-bottom:6px}
+  /* Farm steps */
+  .fp-step{width:100%;max-width:300px}
+  .fps-arrow{display:none}
 }
