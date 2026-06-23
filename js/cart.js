@@ -150,13 +150,13 @@ function updateSummaryUI() {
 function openCart() {
   document.getElementById('cartSidebar')?.classList.add('open');
   document.getElementById('cartOverlay')?.classList.add('active');
-  document.body.style.overflow = 'hidden';
+  document.documentElement.style.overflowY = 'hidden';
 }
 
 function closeCart() {
   document.getElementById('cartSidebar')?.classList.remove('open');
   document.getElementById('cartOverlay')?.classList.remove('active');
-  document.body.style.overflow = '';
+  document.documentElement.style.overflowY = '';
 }
 
 function animateCartIcon() {
